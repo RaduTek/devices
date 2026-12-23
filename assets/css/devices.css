@@ -63,6 +63,15 @@ table li {
     }
 }
 
+/* Number of devices, next to the title in a heading */
+.heading-count {
+    color: #8a939c;
+}
+
+.dark .heading-count {
+    color: #75828d;
+}
+
 .device-grid {
     overflow: hidden;
     margin: -4px -4px 12px -4px;

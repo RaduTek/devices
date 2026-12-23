@@ -10,7 +10,7 @@ coverflow: true
 
 <section>
 
-<h1>{{ type.label }} ({{ type_devices | size }})</h1>
+<h1>{{ type.label }} <span class="heading-count">{{ type_devices | size }}</span></h1>
 
 {% if type.comment %}
 <p>{{ type.comment }}</p>

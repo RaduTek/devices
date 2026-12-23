@@ -7,7 +7,7 @@ Parameters:
 {% for manufacturer in devices_by_manufacturer %}
 {% assign manufacturer_device_count = manufacturer.items | size %}
 
-<h2 id="{{ manufacturer.name | slugify }}"><a href="{{ manufacturer.name | manufacturer_url }}" class="title-link">{{ manufacturer.name }}</a> ({{ manufacturer_device_count }})</h2>
+<h2 id="{{ manufacturer.name | slugify }}"><a href="{{ manufacturer.name | manufacturer_url }}" class="title-link">{{ manufacturer.name }}</a> <span class="heading-count">{{ manufacturer_device_count }}</span></h2>
 
 {% include manufacturer-devices.html devices=manufacturer.items %}
 

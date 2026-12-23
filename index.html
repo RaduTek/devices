@@ -10,7 +10,7 @@ coverflow: true
     
 
 {% assign total_device_count = site.devices | size %}
-<h1>Devices ({{ total_device_count }})</h1>
+<h1>Devices <span class="heading-count">{{ total_device_count }}</span></h1>
 
 
 {% include devices-by-manufacturer.html devices=site.devices %}

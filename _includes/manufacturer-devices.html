@@ -17,7 +17,7 @@ Parameters:
 {% if branded.size > 0 %}
 {% assign brands = branded | group_by: "brand" | sort_natural: "name" %}
 {% for brand in brands %}
-<{{ brand_heading }}>{{ brand.name }} ({{ brand.items | size }})</{{ brand_heading }}>
+<{{ brand_heading }}>{{ brand.name }} <span class="heading-count">{{ brand.items | size }}</span></{{ brand_heading }}>
 {% include device-grid.html devices=brand.items %}
 {% endfor %}
 {% endif %}
