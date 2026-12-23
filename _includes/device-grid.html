@@ -12,7 +12,7 @@ Parameters:
     <div class="device-grid-cell card">
         {% if device.thumbnail or device.image %}
         <div class="device-grid-image">
-            <a href="{{ device.url | relative_url }}">
+            <a href="{{ device.url | relative_url }}" class="device-grid-image-link device-grid-classic-image">
                 <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
             </a>
         </div>
