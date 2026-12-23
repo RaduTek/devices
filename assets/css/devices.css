@@ -72,6 +72,35 @@ table li {
     color: #75828d;
 }
 
+/* Manufacturers and device types in the sidebar, in two columns.
+   Browsers without multi-column support show a single one. */
+.page .content .side .side-list {
+    list-style: none;
+    margin-left: 0;
+    margin-right: -10px; /* room for the longest names in bold */
+    -webkit-column-count: 2;
+    -moz-column-count: 2;
+    column-count: 2;
+    -webkit-column-gap: 8px;
+    -moz-column-gap: 8px;
+    column-gap: 8px;
+}
+
+.side-list li {
+    white-space: nowrap;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.side-list .heading-count {
+    font-size: 12px;
+}
+
+.side-list .current a {
+    font-weight: bold;
+}
+
 .device-grid {
     overflow: hidden;
     margin: -4px -4px 12px -4px;

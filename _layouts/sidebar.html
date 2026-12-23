@@ -7,19 +7,19 @@ layout: default
 <div class="side side-left">
     <section>
         <h1>Manufacturers</h1>
-        <ul>
+        <ul class="side-list">
             {% assign manufacturers = site.devices | sort_natural: "manufacturer" | group_by: "manufacturer" %}
             {% for manufacturer in manufacturers %}
             {% assign manufacturer_device_count = manufacturer.items | size %}
-            <li><a href="{% if page.url == "/" %}#{{ manufacturer.name | slugify }}{% else %}{{ manufacturer.name | manufacturer_url }}{% endif %}">{{ manufacturer.name }} ({{ manufacturer_device_count }})</a></li>
+            <li{% if page.layout == "manufacturer" and page.manufacturer == manufacturer.name %} class="current"{% endif %}><a href="{% if page.url == "/" %}#{{ manufacturer.name | slugify }}{% else %}{{ manufacturer.name | manufacturer_url }}{% endif %}">{{ manufacturer.name }}</a> <span class="heading-count">{{ manufacturer_device_count }}</span></li>
             {% endfor %}
         </ul>
     </section>
     <section>
         <h1>Device Types</h1>
-        <ul>
+        <ul class="side-list">
             {% for type in site.data.device_types %}
-            <li><a href="{{ type.url | relative_url }}">{{ type.label }} ({{ type.count }})</a></li>
+            <li{% if page.device_type.key == type.key %} class="current"{% endif %}><a href="{{ type.url | relative_url }}">{{ type.label }}</a> <span class="heading-count">{{ type.count }}</span></li>
             {% endfor %}
         </ul>
     </section>
