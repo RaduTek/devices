@@ -8,7 +8,7 @@ type: Tablet
 tags: mobile-device tablet android
 spec-os: Android
 spec-display: 10.1" 1280x800
-spec-touchscreen: Capacitive Multi-touch + Wacom Digitizer (S-Pen)
+spec-touch: Capacitive Multi-touch + Wacom Digitizer (S-Pen)
 spec-storage: 16 GB
 spec-wwan: 4G LTE
 ---

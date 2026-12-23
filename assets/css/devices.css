@@ -157,17 +157,15 @@ table li {
     max-width: 100%;
 }
 
-.device-specs {
-    margin-bottom: 14px;
-    min-width: 400px;
-    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+/* Device page: photo with a summary next to it */
+.device-hero {
+    overflow: hidden;
+    margin-bottom: 12px;
 }
 
 .device-photo {
-    float: right;
-    margin: 0;
-    margin-bottom: 8px;
-    margin-left: 8px;
+    float: left;
+    margin: 0 16px 4px 0;
     border: 1px solid #ccc;
     border-radius: 3px;
     background-color: white;
@@ -178,22 +176,187 @@ table li {
 .device-photo img {
     display: block;
     margin: 0 auto;
-    max-width: 300px;
-    max-height: 300px;
+    max-width: 220px;
+    max-height: 260px;
+}
+
+.device-summary {
+    overflow: hidden;
+}
+
+.page .content main .device-byline {
+    margin-top: 0;
+}
+
+.device-facts {
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.device-facts dt {
+    float: left;
+    clear: left;
+    width: 130px;
+    color: #66707a;
+}
+
+.dark .device-facts dt {
+    color: #9aa7b2;
+}
+
+.device-facts dd {
+    margin: 0 0 3px 130px;
+}
+
+.page .content main .device-facts dd p {
+    margin: 0;
+}
+
+/* Tiles with the main specs */
+.page .content main .device-highlights {
+    list-style: none;
+    margin: 10px 0 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.page.dark .content main .device-highlights {
+    border-color: #155963;
+}
+
+.device-highlights li {
+    float: left;
+    width: 33.33%;
+    height: 80px;
+    margin: 0;
+    padding: 7px 10px;
+    overflow: hidden;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    line-height: 1.2;
+}
+
+.device-highlights-2 li,
+.device-highlights-4 li {
+    width: 50%;
+}
+
+.device-highlights span,
+.device-highlights strong {
+    display: block;
+}
+
+.device-highlights strong {
+    margin: 2px 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.highlight-label,
+.highlight-detail {
+    font-size: 12px;
+    color: #66707a;
+}
+
+.dark .highlight-label,
+.dark .highlight-detail {
+    color: #9aa7b2;
+}
+
+/* Spec list, with the name of each group on the left */
+.device-specs {
+    margin: 14px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+.spec-group {
+    overflow: hidden;
+    padding: 5px 0;
+    border-top: 1px solid #ccc;
+}
+
+.dark .device-specs,
+.dark .spec-group {
+    border-color: #155963;
+}
+
+.page .content main .spec-group h2 {
+    float: left;
+    width: 110px;
+    margin: 0;
+    padding: 3px 0;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.4;
+}
+
+.spec-group table {
+    margin-left: 110px;
+}
+
+.content main .spec-group table,
+.content main .spec-group tr,
+.content main .spec-group th,
+.content main .spec-group td {
+    border: none;
+}
+
+.spec-group th,
+.spec-group td {
+    padding: 3px 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.page .content main .spec-group ul,
+.page .content main .device-facts ul {
+    margin: 0;
+    padding: 0 0 0 16px;
+}
+
+.spec-group th {
+    width: 130px;
+    padding-right: 10px;
+    color: #66707a;
+}
+
+.dark .spec-group th {
+    color: #9aa7b2;
+}
+
+/* Other devices of the manufacturer */
+.device-related .device-grid-cell {
+    width: 148px;
+}
+
+.device-related .device-grid-image img {
+    height: 90px;
 }
 
 @media screen and (max-width: 600px) {
     .device-photo {
         float: none;
-        text-align: center;
-        width: 100%;
-        box-sizing: border-box;
+        display: block;
+        margin: 0 0 10px 0;
     }
 
-    .device-specs {
+    .device-highlights li {
+        width: 50%;
+    }
+
+    .page .content main .spec-group h2 {
         float: none;
-        width: 100%;
-        box-sizing: border-box;
+        width: auto;
+    }
+
+    .spec-group table {
+        margin-left: 0;
+    }
+
+    .spec-group th {
+        width: 110px;
     }
 
     .device-grid-cell {
@@ -201,5 +364,11 @@ table li {
         float: none;
         display: block;
         box-sizing: border-box;
+    }
+
+    .device-related .device-grid-cell {
+        float: left;
+        width: 48%;
+        margin: 0 1% 8px 1%;
     }
 }
