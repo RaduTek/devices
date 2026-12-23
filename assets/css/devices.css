@@ -46,6 +46,23 @@ table li {
     margin: 0;
 }
 
+/* Keep the sidebar in view while scrolling.
+   "overflow: hidden" on an ancestor disables sticky positioning, so clip instead
+   (flow-root still contains the floats). Older browsers keep the static sidebar. */
+@supports (position: sticky) and (overflow: clip) {
+    .page .content {
+        display: flow-root;
+        overflow: clip;
+    }
+
+    .page .content .side {
+        position: sticky;
+        top: 0;
+        max-height: 100vh;
+        overflow-y: auto;
+    }
+}
+
 .device-grid {
     overflow: hidden;
     margin: -4px -4px 12px -4px;
