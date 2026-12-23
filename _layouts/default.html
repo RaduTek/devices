@@ -12,6 +12,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="{{ '/assets/css/devices.css' | relative_url }}" />
+    {% if page.coverflow or layout.coverflow %}
+    <link rel="stylesheet" href="{{ '/assets/css/coverflow.css' | relative_url }}" />
+    {% endif %}
     <title>{{ page.title }} - {{ site.title }}</title>
     <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
     <!--[if lt IE 9]>

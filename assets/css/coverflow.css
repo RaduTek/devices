@@ -1,0 +1,545 @@
+/* Cover Flow viewer. Always dark, regardless of the page theme.
+   coverflow.js reads the size of the covers from .coverflow-item. */
+
+/* The page container clips its content inside of its border. On the page with the viewer, the border is
+   drawn as an inner shadow instead, over 1px of padding, so that the viewer can cover it. Browsers without box-shadow keep the border,
+   coverflow.js adds the class to the others. */
+.coverflow-box-shadow .page .content {
+    padding: 1px;
+    border: 0;
+    box-shadow: inset 0 0 0 1px #fff, 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+.coverflow-box-shadow .page.dark .content {
+    box-shadow: inset 0 0 0 1px rgba(4, 204, 223, 0.3), 0 5px 20px rgba(0, 0, 0, 0.7);
+}
+
+/* Closed until the button below it is pressed */
+.coverflow-drawer {
+    display: none;
+    overflow: hidden;
+}
+
+.coverflow-box-shadow .coverflow-drawer {
+    margin: -1px -1px 0;
+}
+
+/* Hangs from the top of the page container, or from the drawer when it is open */
+.coverflow-handle {
+    position: relative;
+    z-index: 2;
+    height: 0; /* lies over the content, without moving it down */
+    margin: -1px 20px 1px;
+    text-align: right; /* clear of the page heading */
+}
+
+.coverflow-toggle {
+    height: 28px;
+    margin: 0;
+    padding: 0 18px 2px;
+    border: 1px solid #5a6068;
+    /* border-top: 0; */
+    border-radius: 0 0 10px 10px;
+    outline: none;
+    color: #ccd3da;
+    background-color: #1d2025;
+    background: -webkit-linear-gradient(top, #15181c, #2d3238);
+    background: linear-gradient(to bottom, #15181c, #2d3238);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+    font-family: inherit;
+    font-size: 13px;
+    text-shadow: 0 1px 2px #000;
+    cursor: pointer;
+}
+
+.coverflow-toggle:hover,
+.coverflow-toggle:focus {
+    color: #fff;
+    background-color: #2d3238;
+    background: -webkit-linear-gradient(top, #1d2126, #434951);
+    background: linear-gradient(to bottom, #1d2126, #434951);
+}
+
+.coverflow-toggle:focus {
+    text-decoration: underline;
+}
+
+.coverflow-toggle span {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin-left: 5px;
+    border: 5px solid transparent;
+    border-bottom-width: 0;
+    border-top-color: #8b949f;
+    vertical-align: middle;
+}
+
+.coverflow-toggle-open {
+    border-top-color: #15181c;
+}
+.coverflow-toggle-open span {
+    border-top-width: 0;
+    border-bottom: 5px solid #8b949f;
+}
+
+.coverflow {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background-color: #000;
+    background: -webkit-linear-gradient(top, #000 0%, #000 80%, #15181c 100%);
+    background: linear-gradient(to bottom, #000 0%, #000 80%, #15181c 100%);
+    border: 1px solid #5a6068;
+    border-radius: 10px 10px 0 0; /* same as the page container */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.coverflow-stage {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    -ms-touch-action: pan-y;
+    touch-action: pan-y;
+}
+
+/* Logical square of a device, the image stands on its bottom edge */
+.coverflow-item {
+    display: block;
+    position: absolute;
+    top: 26px;
+    left: 50%;
+    width: 240px;
+    height: 240px;
+    margin-left: -120px;
+    text-decoration: none;
+    outline: none;
+    /* Only the image itself is clickable, not the empty part of the square */
+    pointer-events: none;
+}
+
+.coverflow-image,
+.coverflow-reflection {
+    display: block;
+    position: absolute;
+    overflow: hidden;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.coverflow-image {
+    bottom: 0;
+}
+
+.coverflow-reflection {
+    top: 100%;
+    margin-top: 1px;
+    cursor: default;
+    pointer-events: none;
+}
+
+.coverflow-image img,
+.coverflow-reflection img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.coverflow-reflection img {
+    -webkit-transform: scaleY(-1);
+    -moz-transform: scaleY(-1);
+    transform: scaleY(-1);
+}
+
+/* Darkens the covers on the sides */
+.coverflow-shade {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0;
+    filter: alpha(opacity=0);
+}
+
+.coverflow-fade {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.68) 0, #000 64px);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0, #000 64px);
+}
+
+/* Shown in place of an image that could not be loaded */
+.coverflow-missing {
+    background-color: #23272d;
+    color: #99a;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.coverflow-missing span {
+    display: block;
+    padding: 40% 10px 0;
+}
+
+/* Browsers without 3D transforms get flat covers without reflections */
+.coverflow-flat .coverflow-reflection {
+    display: none;
+}
+
+.coverflow-flat .coverflow-stage {
+    height: 280px;
+}
+
+.coverflow-caption {
+    position: relative;
+    height: 42px;
+    padding: 0 15px;
+    line-height: 20px;
+    text-align: center;
+    text-shadow: 0 1px 2px #000;
+}
+
+.coverflow-title,
+.coverflow-meta {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.coverflow-title {
+    display: inline-block;
+    max-width: 100%;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    vertical-align: top;
+}
+
+.coverflow-title:hover {
+    text-decoration: underline;
+}
+
+.coverflow-meta {
+    color: #9aa3ad;
+    font-size: 13px;
+}
+
+/* Scroll bar */
+
+.coverflow-scrollbar {
+    position: relative;
+    height: 18px;
+    max-width: 640px;
+    margin: 10px auto 16px;
+    border: 1px solid #3a3f46;
+    border-radius: 10px;
+    background-color: #2a2e34;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Its top and bottom borders lie on those of the scroll bar, and its rounded ends cover the arrow buttons */
+.coverflow-track {
+    position: absolute;
+    z-index: 1;
+    top: -1px;
+    bottom: -1px;
+    left: 26px;
+    right: 26px;
+    border: 1px solid #3a3f46;
+    border-radius: 10px;
+    background-color: #0c0e10;
+    background: -webkit-linear-gradient(top, #050607, #1b1e22);
+    background: linear-gradient(to bottom, #050607, #1b1e22);
+    box-shadow: inset 0 1px 3px #000;
+    cursor: pointer;
+    -ms-touch-action: none;
+    touch-action: none;
+}
+
+.coverflow-thumb {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    width: 60px;
+    height: 14px;
+    margin: 0 1px;
+    border: 1px solid #7d8691;
+    border-radius: 8px;
+    outline: none;
+    background-color: #565e68;
+    background: -webkit-linear-gradient(top, #858e99 0%, #5b636d 48%, #474e57 52%, #5a626c 100%);
+    background: linear-gradient(to bottom, #858e99 0%, #5b636d 48%, #474e57 52%, #5a626c 100%);
+    box-shadow: 0 1px 2px #000;
+}
+
+.coverflow-thumb:hover,
+.coverflow-dragging .coverflow-thumb {
+    border-color: #a5afbb;
+    background-color: #6c7580;
+    background: -webkit-linear-gradient(top, #a0a9b4 0%, #717a85 48%, #5b636d 52%, #717a85 100%);
+    background: linear-gradient(to bottom, #a0a9b4 0%, #717a85 48%, #5b636d 52%, #717a85 100%);
+}
+
+.coverflow-thumb:focus {
+    border-color: #aef;
+    box-shadow: 0 0 5px #6cf;
+}
+
+.coverflow-arrow {
+    position: absolute;
+    top: 0;
+    /* 26px are visible, the rest is behind the rounded end of the track */
+    width: 38px;
+    height: 18px;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background-color: #2a2e34;
+    background: -webkit-linear-gradient(top, #434951 0%, #2d3137 48%, #22262b 52%, #2d3238 100%);
+    background: linear-gradient(to bottom, #434951 0%, #2d3137 48%, #22262b 52%, #2d3238 100%);
+    cursor: pointer;
+}
+
+.coverflow-arrow:hover,
+.coverflow-arrow:focus {
+    background-color: #3d434b;
+    background: -webkit-linear-gradient(top, #5b636d 0%, #434951 48%, #363b42 52%, #434951 100%);
+    background: linear-gradient(to bottom, #5b636d 0%, #434951 48%, #363b42 52%, #434951 100%);
+}
+
+.coverflow-arrow:active {
+    background-color: #1b1e22;
+    background: -webkit-linear-gradient(top, #15181b, #2a2e34);
+    background: linear-gradient(to bottom, #15181b, #2a2e34);
+}
+
+.coverflow-prev {
+    left: 0;
+    padding-right: 12px;
+    border-radius: 9px 0 0 9px;
+}
+
+.coverflow-next {
+    right: 0;
+    padding-left: 12px;
+    border-radius: 0 9px 9px 0;
+}
+
+.coverflow-arrow span {
+    display: block;
+    width: 0;
+    height: 0;
+    margin: 0 auto;
+    border: 5px solid transparent;
+}
+
+.coverflow-prev span {
+    border-left-width: 0;
+    border-right: 7px solid #8b949f;
+}
+
+.coverflow-next span {
+    border-right-width: 0;
+    border-left: 7px solid #8b949f;
+}
+
+.coverflow-prev:hover span,
+.coverflow-prev:focus span {
+    border-right-color: #fff;
+}
+
+.coverflow-next:hover span,
+.coverflow-next:focus span {
+    border-left-color: #fff;
+}
+
+/* Full screen button */
+
+.coverflow-expand {
+    position: absolute;
+    right: 15px;
+    bottom: 14px;
+    width: 30px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #3a3f46;
+    border-radius: 6px;
+    outline: none;
+    background-color: #2a2e34;
+    background: -webkit-linear-gradient(top, #434951 0%, #2d3137 48%, #22262b 52%, #2d3238 100%);
+    background: linear-gradient(to bottom, #434951 0%, #2d3137 48%, #22262b 52%, #2d3238 100%);
+    cursor: pointer;
+}
+
+.coverflow-expand:hover,
+.coverflow-expand:focus {
+    border-color: #7d8691;
+}
+
+/* Two opposite corners, pointing outwards, or inwards when in full screen */
+.coverflow-expand span {
+    display: block;
+    position: relative;
+    width: 14px;
+    height: 12px;
+    margin: 0 auto;
+}
+
+.coverflow-expand span:before,
+.coverflow-expand span:after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 4px;
+    border: 0 solid #aab3bd;
+}
+
+.coverflow-expand:hover span:before,
+.coverflow-expand:hover span:after {
+    border-color: #fff;
+}
+
+.coverflow-expand span:before {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+}
+
+.coverflow-expand span:after {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+}
+
+.coverflow-fullscreen .coverflow-expand span:before {
+    border-width: 0 0 2px 2px;
+}
+
+.coverflow-fullscreen .coverflow-expand span:after {
+    border-width: 2px 2px 0 0;
+}
+
+@media screen and (max-width: 767px) {
+    .coverflow-handle {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+    .coverflow-stage {
+        height: 250px;
+    }
+
+    .coverflow-item {
+        top: 20px;
+        width: 170px;
+        height: 170px;
+        margin-left: -85px;
+    }
+
+    .coverflow-flat .coverflow-stage {
+        height: 205px;
+    }
+
+    .coverflow-scrollbar {
+        margin-left: 15px;
+        margin-right: 57px;
+    }
+}
+
+/* The page container only has top and bottom borders here */
+@media screen and (max-width: 1000px) {
+    .coverflow-box-shadow .page .content {
+        padding: 1px 0;
+        box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #fff, 0 5px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .coverflow-box-shadow .page.dark .content {
+        box-shadow: inset 0 1px 0 rgba(4, 204, 223, 0.3), inset 0 -1px 0 rgba(4, 204, 223, 0.3), 0 5px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .coverflow-box-shadow .coverflow-drawer {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .coverflow {
+        border-width: 1px 0;
+        border-radius: 0;
+    }
+}
+
+/* Full screen, after the small screen rules to override them */
+
+.coverflow-fullscreen {
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    background: #000;
+    background: linear-gradient(to bottom, #000 0, #000 calc(100% - 100px), #15181c 100%);
+}
+
+.coverflow-fullscreen .coverflow-stage {
+    position: absolute;
+    top: 0;
+    bottom: 100px;
+    left: 0;
+    width: 100%;
+    height: auto;
+}
+
+.coverflow-fullscreen .coverflow-item {
+    top: auto;
+    bottom: 50%;
+    width: 56vmin;
+    height: 56vmin;
+    margin-bottom: -26vmin;
+    margin-left: -28vmin;
+}
+
+.coverflow-fullscreen .coverflow-fade {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0, #000 17vmin);
+}
+
+.coverflow-fullscreen .coverflow-caption {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    right: 0;
+}
+
+.coverflow-fullscreen .coverflow-scrollbar {
+    position: absolute;
+    bottom: 16px;
+    left: 57px;
+    right: 57px;
+    margin: 0 auto;
+}
+
+/* The page behind the viewer, when it only fills the window */
+.coverflow-no-scroll,
+.coverflow-no-scroll body {
+    overflow: hidden;
+}
