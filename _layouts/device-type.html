@@ -1,0 +1,24 @@
+---
+layout: sidebar
+---
+
+{% assign type = page.device_type %}
+{% assign type_devices = site.devices | where_exp: "device", "device.tags contains type.key" %}
+
+<main>
+
+<section>
+
+<h1>{{ type.label }} ({{ type_devices | size }})</h1>
+
+{% if type.comment %}
+<p>{{ type.comment }}</p>
+{% endif %}
+
+<p><a href="{{ "/" | relative_url }}">View all devices</a></p>
+
+{% include devices-by-manufacturer.html devices=type_devices %}
+
+</section>
+
+</main>

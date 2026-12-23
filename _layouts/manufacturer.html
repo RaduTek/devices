@@ -1,0 +1,19 @@
+---
+layout: sidebar
+---
+
+{% assign manufacturer_devices = site.devices | where: "manufacturer", page.manufacturer %}
+
+<main>
+
+<section>
+
+<h1>{{ page.manufacturer }} ({{ manufacturer_devices | size }})</h1>
+
+<p><a href="{{ "/" | relative_url }}">View all devices</a></p>
+
+{% include manufacturer-devices.html devices=manufacturer_devices heading="h2" %}
+
+</section>
+
+</main>

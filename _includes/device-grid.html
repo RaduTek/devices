@@ -1,0 +1,26 @@
+{% comment %}
+Grid of device cards. Devices with a model come first, each group is sorted by release date.
+Parameters:
+    devices: array of devices to show
+{% endcomment %}
+{% assign with_model = include.devices | where_exp: "device", "device.model != nil" | where_exp: "device", "device.model != ''" | sort_natural: "model" | sort: "release-date" %}
+{% assign without_model_nil = include.devices | where_exp: "device", "device.model == nil" | sort_natural: "title" | sort: "release-date" %}
+{% assign without_model_empty = include.devices | where_exp: "device", "device.model == ''" | sort_natural: "title" | sort: "release-date" %}
+{% assign grid_devices = with_model | concat: without_model_nil | concat: without_model_empty %}
+<div class="device-grid">
+    {% for device in grid_devices %}
+    <div class="device-grid-cell card">
+        {% if device.thumbnail or device.image %}
+        <div class="device-grid-image">
+            <a href="{{ device.url | relative_url }}">
+                <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
+            </a>
+        </div>
+        {% endif %}
+        <div><a href="{{ device.url | relative_url }}">{{ device.title }}</a></div>
+        {% if device.type %}
+        <div class="device-grid-meta">{{ device.type }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
