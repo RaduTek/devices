@@ -1,66 +1,106 @@
+# Rows of the specs on the device pages. Groups are shown in the order they first appear here.
 - key: manufacturer
   label: Manufacturer
+  group: General
 - key: type
   label: Type
+  group: General
 - key: model
   label: Model
-- key: release-date-pretty
+  group: General
+- key: release-date
   label: Release Date
-- key: spec-cpu
-  label: CPU
-- key: spec-gpu
-  label: GPU
-- key: spec-chipset
-  label: Chipset
-- key: spec-ram
-  label: RAM
-- key: spec-display
-  label: Display
-- key: spec-touch
-  label: Touchscreen
-- key: spec-storage
-  label: Storage
-- key: spec-odd
-  label: Optical Drive
-- key: spec-lan
-  label: LAN
-- key: spec-wlan
-  label: Wireless LAN
-- key: spec-wwan
-  label: Wireless WAN
-- key: spec-bt
-  label: Bluetooth
-- key: spec-modem
-  label: Modem
-- key: spec-radio
-  label: Radio
-- key: spec-sensor
-  label: Sensor
-- key: spec-fp
-  label: Fingerprint Reader
-- key: spec-camera
-  label: Camera
-- key: spec-audio
-  label: Audio
-- key: spec-keyboard
-  label: Keyboard
-- key: spec-pointing
-  label: Pointing Device
-- key: spec-battery
-  label: Battery
-- key: spec-power
-  label: Power
-- key: spec-color
-  label: Color
-- key: spec-ports
-  label: Ports
-- key: spec-dimensions
-  label: Dimensions
-- key: spec-weight
-  label: Weight
+  group: General
+- key: manufactured
+  label: Manufactured
+  group: General
 - key: spec-os
   label: Operating System
+  group: Platform
 - key: spec-firmware
   label: Firmware
+  group: Platform
+- key: spec-cpu
+  label: CPU
+  group: Platform
+- key: spec-gpu
+  label: GPU
+  group: Platform
+- key: spec-chipset
+  label: Chipset
+  group: Platform
+- key: spec-ram
+  label: RAM
+  group: Memory
+- key: spec-storage
+  label: Storage
+  group: Memory
+- key: spec-odd
+  label: Optical Drive
+  group: Memory
+- key: spec-display
+  label: Display
+  group: Display
+- key: spec-touch
+  label: Touchscreen
+  group: Display
+- key: spec-lan
+  label: LAN
+  group: Network
+- key: spec-wlan
+  label: Wireless LAN
+  group: Network
+- key: spec-wwan
+  label: Wireless WAN
+  group: Network
+- key: spec-bt
+  label: Bluetooth
+  group: Network
+- key: spec-gps
+  label: GPS
+  group: Network
+- key: spec-modem
+  label: Modem
+  group: Network
+- key: spec-radio
+  label: Radio
+  group: Network
+- key: spec-camera
+  label: Camera
+  group: Multimedia
+- key: spec-audio
+  label: Audio
+  group: Multimedia
+- key: spec-keyboard
+  label: Keyboard
+  group: Input
+- key: spec-pointing
+  label: Pointing Device
+  group: Input
+- key: spec-fp
+  label: Fingerprint Reader
+  group: Input
+- key: spec-sensor
+  label: Sensor
+  group: Input
+- key: spec-battery
+  label: Battery
+  group: Power
+- key: spec-power
+  label: Power
+  group: Power
+- key: spec-dimensions
+  label: Dimensions
+  group: Body
+- key: spec-weight
+  label: Weight
+  group: Body
+- key: spec-color
+  label: Color
+  group: Body
+- key: spec-ports
+  label: Ports
+  group: Body
 - key: features
   label: Other Features
+  group: Other

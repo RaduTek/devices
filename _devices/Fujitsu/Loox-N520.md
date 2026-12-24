@@ -6,7 +6,7 @@ type: PDA
 tags: mobile-device pocket-pc pda
 manufacturer: Fujitsu
 spec-os: Windows Mobile 5.0
-spec-screen: 3.5" 240x320 LCD, LED backlight
+spec-display: 3.5" 240x320 LCD, LED backlight
 spec-touch: Resistive
 ---
 

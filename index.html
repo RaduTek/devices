@@ -1,89 +1,21 @@
 ---
-layout: default
+layout: sidebar
 title: Devices
+coverflow: true
 ---
 
-<p>Welcome to my device collection! This website shows off all the devices I own (as long as I keep it updated :)</p>
+<main>
 
-<p>Note: This is not an exhaustive list, since this list contains only working devices.</p>
-
-<p><a href="{{ "/summary" | relative_url }}">View summary counts by types</a></p>
-
-<p>Click on any device to view more information about it.</p>
+<section>
+    
 
 {% assign total_device_count = site.devices | size %}
-<h1>Devices ({{ total_device_count }})</h1>
+<h1>Devices <span class="heading-count">{{ total_device_count }}</span></h1>
 
 
-{% assign devices_by_manufacturer = site.devices | sort_natural: "manufacturer" | group_by: "manufacturer" %}
-{% for manufacturer in devices_by_manufacturer %}
-{% assign manufacturer_device_count = manufacturer.items | size %}
+{% include devices-by-manufacturer.html devices=site.devices %}
 
-<h2>{{ manufacturer.name }} ({{ manufacturer_device_count }})</h2>
 
-{% assign branded = manufacturer.items | where_exp: "device", "device.brand != nil" | where_exp: "device", "device.brand
-!= ''" %}
-{% assign unbranded_nil = manufacturer.items | where_exp: "device", "device.brand == nil" %}
-{% assign unbranded_empty = manufacturer.items | where_exp: "device", "device.brand == ''" %}
-{% assign unbranded = unbranded_nil | concat: unbranded_empty %}
+</section>
 
-{% if unbranded.size > 0 %}
-{% assign unbranded_with_model = unbranded | where_exp: "device", "device.model != nil" | where_exp: "device",
-"device.model != ''" | sort_natural: "model" | sort: "release-date" %}
-{% assign unbranded_without_model_nil = unbranded | where_exp: "device", "device.model == nil" | sort_natural: "title" | sort: "release-date"
-%}
-{% assign unbranded_without_model_empty = unbranded | where_exp: "device", "device.model == ''" | sort_natural: "title" | sort: "release-date"
-%}
-{% assign unbranded_without_model = unbranded_without_model_nil | concat: unbranded_without_model_empty %}
-{% assign unbranded_sorted = unbranded_with_model | concat: unbranded_without_model %}
-<div class="device-grid">
-    {% for device in unbranded_sorted %}
-    <div class="device-grid-cell">
-        {% if device.thumbnail or device.image %}
-        <div class="device-grid-image">
-            <a href="{{ device.url | relative_url }}">
-                <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
-            </a>
-        </div>
-        {% endif %}
-        <div><a href="{{ device.url | relative_url }}">{{ device.title }}</a></div>
-        {% if device.type %}
-        <div class="device-grid-meta">{{ device.type }}</div>
-        {% endif %}
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
-
-{% if branded.size > 0 %}
-{% assign brands = branded | group_by: "brand" | sort_natural: "name" %}
-{% for brand in brands %}
-{% assign brand_count = brand.items | size %}
-{% assign brand_with_model = brand.items | where_exp: "device", "device.model != nil" | where_exp: "device",
-"device.model != ''" | sort_natural: "model" | sort: "release-date" %}
-{% assign brand_without_model_nil = brand.items | where_exp: "device", "device.model == nil" | sort_natural: "title" | sort: "release-date" %}
-{% assign brand_without_model_empty = brand.items | where_exp: "device", "device.model == ''" | sort_natural: "title" | sort: "release-date" %}
-{% assign brand_without_model = brand_without_model_nil | concat: brand_without_model_empty %}
-{% assign brand_sorted = brand_with_model | concat: brand_without_model %}
-<h3>{{ brand.name }} ({{ brand_count }})</h3>
-<div class="device-grid">
-    {% for device in brand_sorted %}
-    <div class="device-grid-cell">
-        {% if device.thumbnail or device.image %}
-        <div class="device-grid-image">
-            <a href="{{ device.url | relative_url }}">
-                <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
-            </a>
-        </div>
-        {% endif %}
-        <div><a href="{{ device.url | relative_url }}">{{ device.title }}</a></div>
-        {% if device.type %}
-        <div class="device-grid-meta">{{ device.type }}</div>
-        {% endif %}
-    </div>
-    {% endfor %}
-</div>
-{% endfor %}
-{% endif %}
-
-{% endfor %}
+</main>

@@ -1,0 +1,18 @@
+---
+layout: sidebar
+coverflow: true
+---
+
+{% assign manufacturer_devices = site.devices | where: "manufacturer", page.manufacturer %}
+
+<main>
+
+<section>
+
+<h1>{{ page.manufacturer }} <span class="heading-count">{{ manufacturer_devices | size }}</span></h1>
+
+{% include manufacturer-devices.html devices=manufacturer_devices heading="h2" %}
+
+</section>
+
+</main>

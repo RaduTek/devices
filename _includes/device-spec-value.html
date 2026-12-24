@@ -1,0 +1,16 @@
+{%- comment -%}
+Value of a spec row.
+Parameters:
+    device: the device
+    key: key of the row, from _data/device_spec_rows.yml
+{%- endcomment -%}
+{%- assign spec_value = include.device[include.key] -%}
+{%- if include.key == "release-date" -%}
+    {%- assign spec_date = spec_value | append: "" -%}
+    {%- if include.device.release-date-pretty -%}{{ include.device.release-date-pretty }}
+    {%- elsif spec_date.size > 4 -%}{{ spec_value | date: "%B %-d, %Y" }}
+    {%- else -%}{{ spec_date }}{%- endif -%}
+{%- elsif spec_value == true -%}Yes
+{%- elsif spec_value == false -%}No
+{%- else -%}{{ spec_value | markdownify }}
+{%- endif -%}

@@ -1,43 +1,128 @@
 ---
-layout: default
+layout: sidebar
 ---
+
+{% comment %}
+Devices with enough specs get tiles with the main ones and a grouped spec list.
+The others only get a short list next to the photo.
+{% endcomment %}
+{% assign spec_count = 0 %}
+{% for row in site.data.device_spec_rows %}
+{% assign row_prefix = row.key | slice: 0, 5 %}
+{% if row_prefix == "spec-" and page[row.key] != nil %}{% assign spec_count = spec_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% assign detailed = false %}
+{% if spec_count >= 3 %}{% assign detailed = true %}{% endif %}
+{% comment %} Short notes go near the top, longer ones with their own headings go below the specs. {% endcomment %}
+{% assign notes = content | strip %}
+{% assign long_notes = false %}
+{% if notes contains "<h" %}{% assign long_notes = true %}{% endif %}
+
+<main>
+<section>
 
 <h1><a href="{{ page.url | absolute_url }}" class="title-link" title="Permalink">{{ page.title }}</a></h1>
 
-{% if page.image %}
-<span class="device-photo">
-    <img src="../{{ page.image }}" alt="{{ page.title }}" />
-</span>
-{% endif %}
+<div class="device-hero">
+    {% if page.image %}
+    <span class="device-photo">
+        <img src="../{{ page.image }}" alt="{{ page.title }}" />
+    </span>
+    {% endif %}
 
-{% if page.tags %}
-<ul class="tags">
-    {% for tag in page.tags %}
-    {% assign tag_ex = site.data.device_tags | where: "key", tag | first %}
-    <li title="{{ tag_ex.comment }}">{{ tag_ex.label | default : tag }}</li>
-    {% endfor %}
-</ul>
-{% endif %}
+    <div class="device-summary">
+        <p class="device-byline"><a href="{{ page.manufacturer | manufacturer_url }}">{{ page.manufacturer }}</a> &middot; {{ page.type }}</p>
 
-<table class="device-specs border">
-    <tbody>
-        {% for row in site.data.device_spec_rows %}
-        {% assign value = page[row.key] %}
-        {% if value %}
-        <tr>
-            <th class="row-head">{{ row.label }}</th>
-            <td>
-                {% if value == true %}Yes{% elsif value == false %}No{% else %}{{ value | markdownify }}{% endif %}
-            </td>
-        </tr>
+        {% if page.tags.size > 0 %}
+        <ul class="tags">
+            {% for tag in page.tags %}
+            {% assign tag_ex = site.data.device_types | where: "key", tag | first %}
+            <li title="{{ tag_ex.comment }}">{% if tag_ex %}<a href="{{ tag_ex.url | relative_url }}">{{ tag_ex.label }}</a>{% else %}{{ tag }}{% endif %}</li>
+            {% endfor %}
+        </ul>
         {% endif %}
-        {% endfor %}
-    </tbody>
-</table>
 
+        {% if detailed %}
+        {% assign fact_keys = "release-date,spec-os,spec-dimensions,spec-weight" | split: "," %}
+        {% else %}
+        {% assign fact_keys = site.data.device_spec_rows | map: "key" %}
+        {% endif %}
+        <dl class="device-facts">
+            {% for key in fact_keys %}
+            {% if key == "manufacturer" or key == "type" or page[key] == nil %}{% continue %}{% endif %}
+            {% assign row = site.data.device_spec_rows | where: "key", key | first %}
+            <dt>{{ row.label }}</dt>
+            <dd>{% include device-spec-value.html device=page key=key %}</dd>
+            {% endfor %}
+        </dl>
+
+        {% if detailed %}
+        {% assign highlights = page | device_highlights %}
+        {% if highlights.size > 1 %}
+        <div class="device-highlights">
+            <ul>
+                {% for highlight in highlights %}
+                <li class="highlight-{{ highlight.label | downcase }}">
+                    <span class="highlight-label">{{ highlight.label }}</span>
+                    <strong>{{ highlight.value | escape }}</strong>
+                    <span class="highlight-detail">{{ highlight.detail | escape }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% endif %}
+
+        {% unless detailed or long_notes or notes == "" %}
+        <div class="device-content">{{ content }}</div>
+        {% endunless %}
+    </div>
+</div>
+
+{% if detailed %}
+{% unless long_notes or notes == "" %}
 <div class="device-content">{{ content }}</div>
+{% endunless %}
+
+<div class="device-specs">
+    {% assign groups = site.data.device_spec_rows | group_by: "group" %}
+    {% for group in groups %}
+    {% capture group_rows %}
+    {% for row in group.items %}
+    {% if page[row.key] == nil %}{% continue %}{% endif %}
+    <tr>
+        <th scope="row">{{ row.label }}</th>
+        <td>{% include device-spec-value.html device=page key=row.key %}</td>
+    </tr>
+    {% endfor %}
+    {% endcapture %}
+    {% assign group_rows = group_rows | strip %}
+    {% if group_rows != "" %}
+    <div class="spec-group">
+        <h2>{{ group.name }}</h2>
+        <table><tbody>{{ group_rows }}</tbody></table>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if long_notes %}
+<div class="device-content">{{ content }}</div>
+{% endif %}
 
 {% if page.links %}
 <h2>Links</h2>
-{{ page.links | markdownify }}
+<div class="device-links">{{ page.links | markdownify }}</div>
 {% endif %}
+
+{% assign related = page | related_devices: 4 %}
+{% if related.size > 0 %}
+<div class="device-related">
+    <h2>More from <a href="{{ page.manufacturer | manufacturer_url }}" class="title-link">{{ page.manufacturer }}</a></h2>
+    {% include device-grid.html devices=related %}
+</div>
+{% endif %}
+
+</section>
+</main>

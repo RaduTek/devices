@@ -6,7 +6,7 @@ manufacturer: Nokia
 type: Smartphone
 tags: mobile-device smartphone
 spec-os: Windows Phone 7.5
-spec-screen: 3.7" 480x800 AMOLED
+spec-display: 3.7" 480x800 AMOLED
 spec-touch: Capacitive Multitouch
 spec-chipset: Qualcomm MSM8255 Snapdragon S2
 spec-cpu: 1.4 GHz Scorpion

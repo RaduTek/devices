@@ -1,0 +1,23 @@
+{% comment %}
+Devices of one manufacturer: unbranded devices first, then a titled grid for each brand.
+Parameters:
+    devices: array of devices to show
+    heading: heading tag for brand titles (default: h3)
+{% endcomment %}
+{% assign brand_heading = include.heading | default: "h3" %}
+{% assign branded = include.devices | where_exp: "device", "device.brand != nil" | where_exp: "device", "device.brand != ''" %}
+{% assign unbranded_nil = include.devices | where_exp: "device", "device.brand == nil" %}
+{% assign unbranded_empty = include.devices | where_exp: "device", "device.brand == ''" %}
+{% assign unbranded = unbranded_nil | concat: unbranded_empty %}
+
+{% if unbranded.size > 0 %}
+{% include device-grid.html devices=unbranded %}
+{% endif %}
+
+{% if branded.size > 0 %}
+{% assign brands = branded | group_by: "brand" | sort_natural: "name" %}
+{% for brand in brands %}
+<{{ brand_heading }}>{{ brand.name }} <span class="heading-count">{{ brand.items | size }}</span></{{ brand_heading }}>
+{% include device-grid.html devices=brand.items %}
+{% endfor %}
+{% endif %}

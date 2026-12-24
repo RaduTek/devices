@@ -3,6 +3,7 @@ layout: device
 title: Apple TV (1st gen)
 image: images/TV-1st.jpg
 type: Media Player
+tags: media-player
 manufacturer: Apple
 model: A1218 (EMC 2123)
 spec-cpu: Intel Pentium M (1.0 GHz)
