@@ -167,6 +167,31 @@
     transform: scaleY(-1);
 }
 
+/* On touch devices, the image and its reflection. Reaches below the image, clicks only count on the image itself.
+   The layers of their own let the shade change without a repaint. */
+.coverflow-touch .coverflow-image {
+    overflow: visible;
+}
+
+.coverflow-canvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.coverflow-canvas,
+.coverflow-touch .coverflow-shade {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+}
+
+.coverflow-touch img.coverflow-shade {
+    background: none;
+}
+
 /* Darkens the covers on the sides */
 .coverflow-shade {
     display: block;
@@ -214,13 +239,22 @@
     height: 280px;
 }
 
+/* The script sets the width in pixels, minus the padding */
 .coverflow-caption {
     position: relative;
     height: 42px;
     padding: 0 15px;
+    overflow: hidden;
     line-height: 20px;
     text-align: center;
     text-shadow: 0 1px 2px #000;
+}
+
+/* A layer of its own, so that new text does not repaint the viewer or the page around it.
+   Only on touch devices, because it can make the text look different on desktop screens. */
+.coverflow-touch .coverflow-caption {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
 }
 
 .coverflow-title,
