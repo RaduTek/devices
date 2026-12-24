@@ -238,8 +238,9 @@
     -webkit-text-size-adjust: 100%;
 }
 
-/* Title bar, with the image of the device on the right, as high as the bar */
-.coverflow-card-bar {
+/* Title bar and link to the device page, with the image of the device on the right, as high as the bar */
+.coverflow .coverflow-card .coverflow-card-bar {
+    display: block;
     height: 3em;
     overflow: hidden;
     border-bottom: 1px solid #1f2a3d;
@@ -247,6 +248,16 @@
     background: -webkit-linear-gradient(top, #90a2bf 0%, #7289ad 48%, #667ea7 52%, #667ea7 100%);
     background: linear-gradient(to bottom, #90a2bf 0%, #7289ad 48%, #667ea7 52%, #667ea7 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    color: #fff;
+    text-decoration: none;
+}
+
+.coverflow .coverflow-card .coverflow-card-bar:hover,
+.coverflow .coverflow-card .coverflow-card-bar:focus,
+.coverflow .coverflow-card .coverflow-card-bar:active {
+    background-color: #8a9fc0;
+    background: -webkit-linear-gradient(top, #a9b9d2 0%, #8a9fc0 48%, #7d94ba 52%, #7d94ba 100%);
+    background: linear-gradient(to bottom, #a9b9d2 0%, #8a9fc0 48%, #7d94ba 52%, #7d94ba 100%);
 }
 
 .coverflow-card-bar img {
@@ -258,6 +269,7 @@
 }
 
 .coverflow-card-title {
+    display: block;
     overflow: hidden;
     padding: 0 0.7em;
     font-size: 1.2em;
@@ -275,11 +287,11 @@
 }
 
 .coverflow .coverflow-card li {
-    height: 2.1em;
+    height: 2.5em;
     margin: 0;
     padding: 0.1em 0.8em;
     overflow: hidden;
-    line-height: 2.1em;
+    line-height: 2.5em;
     white-space: nowrap;
     text-overflow: ellipsis;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
@@ -300,30 +312,6 @@
     margin-left: 0.4em;
     color: #aaa;
     font-size: 0.85em;
-}
-
-.coverflow .coverflow-card .coverflow-card-link {
-    position: absolute;
-    right: 0.9em;
-    bottom: 0.8em;
-    padding: 0.3em 0.9em;
-    border: 1px solid #1f2a3d;
-    border-radius: 6px;
-    color: #fff;
-    background-color: #5a739e;
-    background: -webkit-linear-gradient(top, #8297b8 0%, #627aa3 48%, #536c97 52%, #536c97 100%);
-    background: linear-gradient(to bottom, #8297b8 0%, #627aa3 48%, #536c97 52%, #536c97 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 rgba(255, 255, 255, 0.12);
-    text-shadow: 0 -1px 0 rgba(20, 32, 56, 0.7);
-    font-size: 0.9em;
-    text-decoration: none;
-}
-
-.coverflow .coverflow-card .coverflow-card-link:hover,
-.coverflow .coverflow-card .coverflow-card-link:focus {
-    background-color: #7289ad;
-    background: -webkit-linear-gradient(top, #9fb1cd 0%, #7f96ba 48%, #7089b2 52%, #7089b2 100%);
-    background: linear-gradient(to bottom, #9fb1cd 0%, #7f96ba 48%, #7089b2 52%, #7089b2 100%);
 }
 
 /* Shown in place of an image that could not be loaded */

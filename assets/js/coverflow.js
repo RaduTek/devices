@@ -493,9 +493,9 @@
                 ).attr("title", $.trim(row.value + " " + (row.detail || ""))).appendTo($specs);
             });
             $card.attr("aria-label", device.title).empty().append(
-                $("<div class='coverflow-card-bar'></div>").append($image, $("<div class='coverflow-card-title'></div>").text(device.title)),
-                $specs,
-                $("<a class='coverflow-card-link' draggable='false'>Open device page</a>").attr("href", device.url)
+                $("<a class='coverflow-card-bar' draggable='false'></a>").attr("href", device.url)
+                    .append($image, $("<span class='coverflow-card-title'></span>").text(device.title)),
+                $specs
             );
         }
 
@@ -747,7 +747,7 @@
         });
 
         // A click or tap in the stage: the center cover turns around, the others move to the center.
-        // With the card open, anything but the link on it and the other covers closes it.
+        // With the card open, anything but its title bar, which is a link, and the other covers closes it.
         function press(item) {
             var index = item ? $(item).data("index") : -1;
             if (item && index !== Math.round(target)) {
@@ -771,7 +771,7 @@
             var startTarget = target;
             var moves = [];       // of the last 100 ms, for the speed of a flick
             var item = $(event.target).closest(".coverflow-item")[0];
-            var onLink = $(event.target).closest(".coverflow-card-link").length > 0;
+            var onLink = $(event.target).closest(".coverflow-card-bar").length > 0;
             suppressClick = false;
 
             trackPointer(event, function (point, moveEvent) {
@@ -827,7 +827,7 @@
             if (suppressClick || now() - lastTap < GHOST_CLICK) {
                 suppressClick = false;
                 event.preventDefault();
-            } else if (!(event.ctrlKey || event.metaKey || event.shiftKey) && !$(event.target).closest(".coverflow-card-link").length) {
+            } else if (!(event.ctrlKey || event.metaKey || event.shiftKey) && !$(event.target).closest(".coverflow-card-bar").length) {
                 event.preventDefault();
                 press(item);
             }
