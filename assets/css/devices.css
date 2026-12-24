@@ -51,11 +51,11 @@ table li {
     width: 405px;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 770px) {
     /* Leave room for the header links on the right */
     .page .header .logo-text {
-        width: 230px;
-        width: calc(100% - 300px);
+        width: 165px;
+        width: calc(100% - 365px);
         height: auto;
         bottom: 32px;
     }
@@ -94,6 +94,31 @@ table li {
 
 .title-link:hover {
     text-decoration: underline;
+}
+
+/* Section that opens when its title is clicked. The title is inline, to be next to the arrow. */
+.device-collapsible summary {
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #ddd;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+    color: #145392;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.dark .device-collapsible summary {
+    border-color: #3A495E;
+    border-color: rgba(85, 102, 136, 0.8);
+    color: #aef;
+}
+
+.page .content main .device-collapsible h2 {
+    display: inline;
+}
+
+/* Links that change the order of the devices, the current one is not a link */
+.sort-links .current {
+    font-weight: bold;
 }
 
 /* Sidebar titles keep the heading color */
@@ -204,14 +229,14 @@ table li {
     }
 }
 
-/* Brands of a manufacturer. A section is as wide as the devices in it (brand-section-<count>),
-   so brands that don't fill a row share it. The rest take the full width.
+/* Titled grids: brands of a manufacturer, release years. A section is as wide as the devices in it
+   (device-section-<count>), so the ones that don't fill a row share it. The rest take the full width.
    The number of columns has to match the one of the device grid above. */
-.brand-sections {
+.device-sections {
     margin: 0 -5px;
 }
 
-.brand-section {
+.device-section {
     display: inline-block;
     *display: inline; /* IE 7 */
     *zoom: 1;
@@ -219,14 +244,14 @@ table li {
     vertical-align: top;
 }
 
-.brand-section .device-grid {
+.device-section .device-grid {
     margin-left: 0;
     margin-right: 0;
 }
 
 /* Always on one line, to keep the cards on a row aligned */
-.page .content main .brand-section h2,
-.page .content main .brand-section h3 {
+.page .content main .device-section h2,
+.page .content main .device-section h3 {
     margin: 0 5px 8px 5px;
     white-space: nowrap;
     overflow: hidden;
@@ -234,105 +259,105 @@ table li {
 }
 
 /* Same line as the other h2 titles, which are directly in the section */
-.page .content main .brand-section h2 {
+.page .content main .device-section h2 {
     border-bottom: 1px dashed #ddd;
     border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
 }
 
-.page.dark .content main .brand-section h2 {
+.page.dark .content main .device-section h2 {
     border-color: #3A495E;
     border-color: rgba(85, 102, 136, 0.8);
 }
 
 /* Same height for the cards on a row, across sections */
 @supports (flex-wrap: wrap) {
-    .brand-sections {
+    .device-sections {
         display: flex;
         flex-wrap: wrap;
     }
 
-    .brand-section {
+    .device-section {
         display: flex;
         flex-direction: column;
     }
 
-    .brand-section .device-grid {
+    .device-section .device-grid {
         flex: 1 0 auto;
     }
 }
 
-.brand-section-1 {
+.device-section-1 {
     width: 33.3%;
 }
 
-.brand-section-1 .device-grid-cell {
+.device-section-1 .device-grid-cell {
     width: 100%;
 }
 
-.brand-section-2 {
+.device-section-2 {
     width: 66.6%;
 }
 
-.brand-section-2 .device-grid-cell {
+.device-section-2 .device-grid-cell {
     width: 50%;
 }
 
 @media screen and (min-width: 1350px) {
-    .brand-section-1 {
+    .device-section-1 {
         width: 25%;
     }
 
-    .brand-section-2 {
+    .device-section-2 {
         width: 50%;
     }
 
-    .brand-section-3 {
+    .device-section-3 {
         width: 75%;
     }
 
-    .brand-section-3 .device-grid-cell {
+    .device-section-3 .device-grid-cell {
         width: 33.3%;
     }
 }
 
 @media screen and (min-width: 1600px) {
-    .brand-section-1 {
+    .device-section-1 {
         width: 20%;
     }
 
-    .brand-section-2 {
+    .device-section-2 {
         width: 40%;
     }
 
-    .brand-section-3 {
+    .device-section-3 {
         width: 60%;
     }
 
-    .brand-section-4 {
+    .device-section-4 {
         width: 80%;
     }
 
-    .brand-section-4 .device-grid-cell {
+    .device-section-4 .device-grid-cell {
         width: 25%;
     }
 }
 
 @media screen and (min-width: 768px) and (max-width: 869px) {
-    .brand-section-1 {
+    .device-section-1 {
         width: 50%;
     }
 
-    .brand-section-2 {
+    .device-section-2 {
         width: 100%;
     }
 }
 
 @media screen and (max-width: 559px) {
-    .brand-section-1 {
+    .device-section-1 {
         width: 50%;
     }
 
-    .brand-section-2 {
+    .device-section-2 {
         width: 100%;
     }
 }

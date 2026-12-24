@@ -179,6 +179,26 @@
         });
     }
 
+    // Sorts the devices in the order of their first links on the page, the ones without a link go last
+    function sortByPage(devices) {
+        var order = {};
+        var count = 0;
+        $(".device-grid a").each(function () {
+            var url = $(this).attr("href");
+            if (!order.hasOwnProperty(url)) {
+                order[url] = count++;
+            }
+        });
+
+        function place(device) {
+            return order.hasOwnProperty(device.url) ? order[device.url] : count;
+        }
+
+        return devices.sort(function (a, b) {
+            return place(a) - place(b);
+        });
+    }
+
     function CoverFlow($root, devices) {
         var $document = $(document);
         var $stage = $root.find(".coverflow-stage");
@@ -928,6 +948,9 @@
             loading = true;
             $.getJSON($root.attr("data-source")).done(function (devices) {
                 devices = filterDevices(devices, $root.attr("data-filter-key"), $root.attr("data-filter-value"));
+                if ($root.attr("data-order") === "page") {
+                    devices = sortByPage(devices);
+                }
                 if (!devices.length) {
                     $root.find(".coverflow-meta").text("There are no devices to show.");
                     return;

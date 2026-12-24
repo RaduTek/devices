@@ -1,6 +1,6 @@
 {% comment %}
 Devices of one manufacturer: unbranded devices first, then a titled grid for each brand.
-Brands that don't fill a row share it with the next ones, see .brand-section in devices.css.
+Brands that don't fill a row share it with the next ones, see .device-section in devices.css.
 Parameters:
     devices: array of devices to show
     heading: heading tag for brand titles (default: h3)
@@ -18,9 +18,9 @@ Parameters:
 {% if branded.size > 0 %}
 {% assign brands = branded | group_by: "brand" | sort_natural: "name" %}
 {% comment %} No whitespace between the sections: it would take up space, as they are inline blocks. {% endcomment %}
-<div class="brand-sections">
+<div class="device-sections">
 {%- for brand in brands -%}
-<div class="brand-section brand-section-{{ brand.items | size }}">
+<div class="device-section device-section-{{ brand.items | size }}">
 <{{ brand_heading }}>{{ brand.name }} <span class="heading-count">{{ brand.items | size }}</span></{{ brand_heading }}>
 {% include device-grid.html devices=brand.items %}
 </div>
