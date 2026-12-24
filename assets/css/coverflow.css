@@ -682,6 +682,102 @@
     margin: 0 auto;
 }
 
+/* Larger caption and controls, about 1.5 times, where the screen has room for them */
+@media screen and (min-width: 700px) and (min-height: 600px) {
+    .coverflow-fullscreen {
+        background: linear-gradient(to bottom, #000 0, #000 calc(100% - 134px), #15181c 100%);
+    }
+
+    .coverflow-fullscreen .coverflow-stage {
+        bottom: 134px;
+    }
+
+    .coverflow-fullscreen .coverflow-caption {
+        bottom: 64px;
+        height: 64px;
+        line-height: 28px;
+    }
+
+    .coverflow-fullscreen .coverflow-title {
+        font-size: 24px;
+        line-height: 34px;
+    }
+
+    .coverflow-fullscreen .coverflow-meta {
+        font-size: 19px;
+    }
+
+    .coverflow-fullscreen .coverflow-scrollbar {
+        bottom: 20px;
+        left: 84px;
+        right: 84px;
+        height: 28px;
+        max-width: 960px;
+        border-radius: 15px;
+    }
+
+    .coverflow-fullscreen .coverflow-track {
+        left: 40px;
+        right: 40px;
+        border-radius: 15px;
+    }
+
+    .coverflow-fullscreen .coverflow-thumb {
+        height: 24px;
+        border-radius: 13px;
+    }
+
+    .coverflow-fullscreen .coverflow-arrow {
+        width: 58px;
+        height: 28px;
+    }
+
+    .coverflow-fullscreen .coverflow-prev {
+        padding-right: 18px;
+        border-radius: 14px 0 0 14px;
+    }
+
+    .coverflow-fullscreen .coverflow-next {
+        padding-left: 18px;
+        border-radius: 0 14px 14px 0;
+    }
+
+    .coverflow-fullscreen .coverflow-prev span {
+        border-width: 8px 11px 8px 0;
+    }
+
+    .coverflow-fullscreen .coverflow-next span {
+        border-width: 8px 0 8px 11px;
+    }
+
+    .coverflow-fullscreen .coverflow-expand {
+        right: 20px;
+        bottom: 16px;
+        width: 46px;
+        height: 38px;
+        border-radius: 8px;
+    }
+
+    .coverflow-fullscreen .coverflow-expand span {
+        width: 22px;
+        height: 18px;
+    }
+
+    .coverflow-fullscreen .coverflow-expand span:before,
+    .coverflow-fullscreen .coverflow-expand span:after {
+        width: 7px;
+        height: 5px;
+    }
+
+    .coverflow-fullscreen .coverflow-expand span:before {
+        border-width: 0 0 3px 3px;
+    }
+
+    .coverflow-fullscreen .coverflow-expand span:after {
+        border-width: 3px 3px 0 0;
+    }
+}
+
 /* The page behind the viewer, when it only fills the window */
 .coverflow-no-scroll,
 .coverflow-no-scroll body {
