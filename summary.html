@@ -9,6 +9,19 @@ title: Summary
 
 <h1>Device Summary</h1>
 
+{% assign totals = site.devices | spec_totals %}
+<div class="device-highlights">
+    <ul>
+        {% for total in totals %}
+        <li>
+            <span class="highlight-label">Total {{ total.label }}</span>
+            <strong>{{ total.value }}</strong>
+            <span class="highlight-detail">{{ total.detail }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
 {% assign types = site.data.device_types | sort: "count" | reverse %}
 <table class="summary-table">
     <thead>

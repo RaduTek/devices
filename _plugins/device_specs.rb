@@ -2,7 +2,13 @@
 #   page | device_highlights         short values for the tiles at the top of the page,
 #                                    as an array of { label, value, detail }
 #   page | related_devices: limit    other devices of the same brand, then of the same manufacturer
+# and by the summary page:
+#   site.devices | spec_totals       display pixels, RAM and storage of all devices added up,
+#                                    in the same format, with the number of devices counted as detail
 module DeviceSpecs
+    # Size at the start of a spec, "2 GB" or "4 GB + 8 GB"
+    SIZE = /\A\d+(\.\d+)? ?[MGT]B( \+ \d+ ?[MGT]B)*/
+
     module Filters
         def device_highlights(device)
             [
@@ -27,7 +33,45 @@ module DeviceSpecs
             (same_brand + rest).first(limit)
         end
 
+        # Devices without the spec are left out, the detail says how many were counted
+        def spec_totals(devices)
+            specs = ->(key) { devices.map { |device| current_part(device[key]) } }
+            [
+                total("Pixels", specs["spec-display"].map { |text| pixel_count(text) }) { |sum| format_pixels(sum) },
+                total("RAM", specs["spec-ram"].map { |text| megabytes(text, 1024) }) { |sum| format_size(sum, 1024) },
+                total("Storage", specs["spec-storage"].map { |text| megabytes(text, 1000) }) { |sum| format_size(sum, 1000) }
+            ]
+        end
+
         private
+
+        def total(label, values)
+            known = values.compact
+            highlight(label, yield(known.sum), "from #{known.size} of #{values.size} devices")
+        end
+
+        # "9.7\" 768x1024 IPS LCD" -> 786432
+        def pixel_count(text)
+            size = text.match(/(\d{3,4})x(\d{3,4})/)
+            size && size[1].to_i * size[2].to_i
+        end
+
+        # "4 GB + 8 GB SSD" -> 12000, with 1000 MB in a GB
+        def megabytes(text, base)
+            sizes = text[SIZE].to_s.scan(/(\d+(?:\.\d+)?) ?([MGT])B/)
+            return if sizes.empty?
+            sizes.sum { |number, unit| number.to_f * base**"MGT".index(unit) }
+        end
+
+        def format_pixels(count)
+            "#{(count / 1_000_000.0).round(1)} million"
+        end
+
+        def format_size(megabytes, base)
+            power = [2, 1].find { |exponent| megabytes >= base**exponent } || 0
+            number = (megabytes / base.to_f**power).round(power == 2 ? 2 : 1)
+            "#{number.to_s.delete_suffix(".0")} #{"MGT"[power]}B"
+        end
 
         # Text of a spec, without Markdown links, list markers and HTML tags
         def plain_spec(value)
@@ -63,7 +107,7 @@ module DeviceSpecs
         # "2 GB DDR2 on-board", "4 GB + 8 GB SSD"
         def size_highlight(label, text)
             line = text.lines.first.to_s.strip
-            size = line[/\A\d+(\.\d+)? ?[MGT]B( \+ \d+ ?[MGT]B)*/]
+            size = line[SIZE]
             return if size.nil?
             highlight(label, size, line[size.length..].sub(/\s*\(.*\)/, "")[/\A.*?(DDR\w*|SSD|HDD|DoM|flash)\b/i])
         end
