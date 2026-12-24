@@ -192,7 +192,7 @@
 
         var last = devices.length - 1;
         var items = [];           // created when they first come into view
-        var position = Math.min(START, last);
+        var position = savedPosition();
         var target = position;
         var current = -1;
         var animating = false;
@@ -209,6 +209,33 @@
         var card = null;          // size and position of the card, set by layoutCard()
         var itemTop, stageHeight;
         var size, stageWidth, thumbRange;
+
+        // The position is kept in the history entry of the page, so it comes back with the back button
+        // or a reload, while a new visit begins at the start. By device, because the list can change.
+        function savedPosition() {
+            var i, url;
+            try {
+                url = window.history.state && window.history.state.coverflow;
+            } catch (e) {
+            }
+            for (i = 0; url && i <= last; i++) {
+                if (devices[i].url === url) {
+                    return i;
+                }
+            }
+            return Math.min(START, last);
+        }
+
+        function savePosition() {
+            var url = devices[Math.round(target)].url;
+            try {
+                if (!window.history.state || window.history.state.coverflow !== url) {
+                    window.history.replaceState({ coverflow: url }, "");
+                }
+            } catch (e) {
+                // not supported, or called too often
+            }
+        }
 
         function imageUrl(device) {
             return device.url + "../" + (device.thumbnail || device.image);
@@ -598,6 +625,7 @@
                 requestFrame(frame);
             } else {
                 animating = false;
+                savePosition();
                 preload();
             }
         }
@@ -805,6 +833,9 @@
             }
         });
 
+        // The links can be used while the covers still move
+        $root.on("click", "a", savePosition);
+
         // Horizontal wheel or trackpad only, vertical still scrolls the page
         var wheelTimer;
         $root.on("wheel", function (event) {
@@ -839,6 +870,7 @@
                     }
                     // Turns the cover around first, then opens the device
                     if (isOpen()) {
+                        savePosition();
                         window.location.href = devices[flipped].url;
                     } else {
                         openCard(Math.round(target));
