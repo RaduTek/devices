@@ -13,7 +13,6 @@
     var TOUCH_THRESHOLD = 12; // the same for fingers, which are less steady
     var FLICK_TIME = 120;     // in ms, how much further a flick goes at its speed, higher is more inertia
     var FLICK_LIMIT = 5;      // in covers, the most a flick adds
-    var LONG_PRESS = 500;     // in ms, longer touches are left to the browser, for its link menu
     var GHOST_CLICK = 700;    // in ms, how long after a tap its click could still arrive
     var SHADE_STEPS = 8;      // each change of the shade repaints the cover
     var CAPTION_DELAY = 300;  // in ms, how long the caption can lag behind while the covers move
@@ -243,7 +242,7 @@
 
         function createItem(index) {
             var device = devices[index];
-            var $item = $("<a class='coverflow-item' tabindex='-1' draggable='false'></a>").attr("href", device.url);
+            var $item = $("<div class='coverflow-item'></div>");
             var $image = $("<span class='coverflow-image'></span>");
             // An image of a single pixel does not need to be painted, only stretched
             var $shade = useCanvas ? $("<img class='coverflow-shade' alt='' draggable='false'>").attr("src", BLACK_PIXEL) :
@@ -290,7 +289,7 @@
 
             $item.data("index", index).appendTo($stage);
             if (useCanvas) {
-                $item.attr("aria-label", device.title);
+                $item.attr({ role: "img", "aria-label": device.title });
             }
             return item;
         }
@@ -767,7 +766,6 @@
             var touch = event.type === "touchstart";
             var threshold = touch ? TOUCH_THRESHOLD : DRAG_THRESHOLD;
             var start = pointerPoint(event);
-            var startTime = now();
             var startTarget = target;
             var moves = [];       // of the last 100 ms, for the speed of a flick
             var item = $(event.target).closest(".coverflow-item")[0];
@@ -813,7 +811,7 @@
                         target = clamp(target - clamp(velocity * FLICK_TIME / (size * 0.4), -FLICK_LIMIT, FLICK_LIMIT), 0, last);
                     }
                     step(0);
-                } else if (endEvent.type === "touchend" && !onLink && now() - startTime < LONG_PRESS) {
+                } else if (endEvent.type === "touchend" && !onLink) {
                     // A tap, without waiting for the click
                     endEvent.preventDefault();
                     lastTap = now();
@@ -827,7 +825,7 @@
             if (suppressClick || now() - lastTap < GHOST_CLICK) {
                 suppressClick = false;
                 event.preventDefault();
-            } else if (!(event.ctrlKey || event.metaKey || event.shiftKey) && !$(event.target).closest(".coverflow-card-bar").length) {
+            } else if (!$(event.target).closest(".coverflow-card-bar").length) {
                 event.preventDefault();
                 press(item);
             }

@@ -128,8 +128,6 @@
     width: 240px;
     height: 240px;
     margin-left: -120px;
-    text-decoration: none;
-    outline: none;
     /* Only the image itself is clickable, not the empty part of the square */
     pointer-events: none;
 }
