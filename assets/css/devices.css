@@ -141,18 +141,67 @@ table li {
     font-weight: bold;
 }
 
+/* Grid of device cards that fills the width of the page.
+   The cells are inline blocks with a width in percent, which works in any browser. Spacing goes
+   on the card inside, so that it doesn't add to the width of the cell (no box-sizing needed).
+   Browsers without media queries always get three columns. */
 .device-grid {
-    overflow: hidden;
-    margin: -4px -4px 12px -4px;
-    padding: 4px;
+    margin: 4px -5px 12px -5px;
 }
 
 .device-grid-cell {
-    float: left;
-    width: 188px;
-    margin: 0 10px 10px 0;
+    display: inline-block;
+    *display: inline; /* IE 7 */
+    *zoom: 1;
+    width: 33.3%;
+    vertical-align: top;
+}
+
+.device-grid-card {
+    margin: 0 5px 10px 5px;
     padding: 6px;
-    overflow: hidden;
+}
+
+/* Same height for the cards on a row */
+@supports (flex-wrap: wrap) {
+    .device-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .device-grid-cell {
+        display: flex;
+    }
+
+    .device-grid-card {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+@media screen and (min-width: 1350px) {
+    .device-grid-cell {
+        width: 25%;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .device-grid-cell {
+        width: 20%;
+    }
+}
+
+/* Narrow, with the sidebar */
+@media screen and (min-width: 768px) and (max-width: 869px) {
+    .device-grid-cell {
+        width: 50%;
+    }
+}
+
+@media screen and (max-width: 559px) {
+    .device-grid-cell {
+        width: 50%;
+    }
 }
 
 .device-grid-cell p {
@@ -186,6 +235,7 @@ table li {
     height: 120px;
     width: auto;
     max-width: 100%;
+    object-fit: contain;
 }
 
 /* Device page: photo with a summary next to it */
@@ -412,7 +462,7 @@ table li {
 
 /* Other devices of the manufacturer */
 .device-related .device-grid-cell {
-    width: 148px;
+    width: 24.9%; /* IE 7 rounds up, 25% could wrap */
 }
 
 .device-related .device-grid-image img {
@@ -439,16 +489,7 @@ table li {
         width: 110px;
     }
 
-    .device-grid-cell {
-        width: 100%;
-        float: none;
-        display: block;
-        box-sizing: border-box;
-    }
-
     .device-related .device-grid-cell {
-        float: left;
-        width: 48%;
-        margin: 0 1% 8px 1%;
+        width: 50%;
     }
 }

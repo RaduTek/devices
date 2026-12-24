@@ -7,9 +7,10 @@ Parameters:
 {% assign without_model_nil = include.devices | where_exp: "device", "device.model == nil" | sort_natural: "title" | sort: "release-date" %}
 {% assign without_model_empty = include.devices | where_exp: "device", "device.model == ''" | sort_natural: "title" | sort: "release-date" %}
 {% assign grid_devices = with_model | concat: without_model_nil | concat: without_model_empty %}
+{% comment %} No whitespace between the cells: it would take up space, as they are inline blocks. {% endcomment %}
 <div class="device-grid">
-    {% for device in grid_devices %}
-    <div class="device-grid-cell card">
+    {%- for device in grid_devices -%}
+    <div class="device-grid-cell"><div class="device-grid-card card">
         {% if device.thumbnail or device.image %}
         <div class="device-grid-image">
             <a href="{{ device.url | relative_url }}" class="device-grid-image-link device-grid-classic-image">
@@ -21,6 +22,6 @@ Parameters:
         {% if device.type %}
         <div class="device-grid-meta">{{ device.type }}</div>
         {% endif %}
-    </div>
-    {% endfor %}
+    </div></div>
+    {%- endfor -%}
 </div>
