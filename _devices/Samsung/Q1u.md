@@ -4,6 +4,7 @@ title: Samsung Q1 Ultra
 manufacturer: Samsung
 type: Tablet
 tags: computer tablet umpc
+release-date: 2007
 image: Q1u-Front.jpg
 gallery:
     - Q1u-Front.jpg

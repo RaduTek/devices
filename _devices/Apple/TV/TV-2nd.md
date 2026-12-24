@@ -6,6 +6,7 @@ type: Media Player
 tags: media-player
 manufacturer: Apple
 model: Apple TV (2nd generation)
+release-date: 2010
 spec-storage: 8 GB flash
 spec-cpu: Apple A4
 spec-ram: 256 MB

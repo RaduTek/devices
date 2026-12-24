@@ -6,6 +6,7 @@ manufacturer: Samsung
 brand: Galaxy
 type: Smartphone
 tags: mobile-device smartphone android
+release-date: 2010
 spec-os: Android
 spec-os: Android 2.3.3 Gingerbread
 spec-display: 4" 480x800 Super AMOLED

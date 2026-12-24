@@ -5,4 +5,5 @@ image: images/Zephyrus-G14.jpg
 type: Laptop
 tags: computer laptop
 manufacturer: Asus
+release-date: 2022
 ---

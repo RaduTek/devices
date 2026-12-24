@@ -5,6 +5,7 @@ image: images/Lumia-800.jpg
 manufacturer: Nokia
 type: Smartphone
 tags: mobile-device smartphone
+release-date: 2011
 spec-os: Windows Phone 7.5
 spec-display: 3.7" 480x800 AMOLED
 spec-touch: Capacitive Multitouch

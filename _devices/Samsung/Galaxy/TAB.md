@@ -6,6 +6,7 @@ manufacturer: Samsung
 brand: Galaxy Tab
 type: Tablet
 tags: mobile-device tablet android
+release-date: 2010
 spec-os: Android 2.1
 spec-display: 7" 1024x600 LCD
 spec-touch: Capacitive Multi-touch

@@ -6,5 +6,6 @@ type: Media Player
 tags: media-player
 manufacturer: Creative
 model: Zen Nano Plus
+release-date: 2005
 spec-storage: 256 MB flash
 ---

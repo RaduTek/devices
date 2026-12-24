@@ -4,6 +4,7 @@ title: Samsung Q1b
 manufacturer: Samsung
 type: Tablet
 tags: computer tablet umpc
+release-date: 2006
 image: Q1.jpg
 spec-cpu: VIA C7-M (1 GHz)
 spec-chipset: VIA VX700

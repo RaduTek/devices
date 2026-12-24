@@ -6,6 +6,7 @@ manufacturer: Samsung
 brand: Galaxy Tab
 type: Tablet
 tags: mobile-device tablet android
+release-date: 2012
 spec-os: Android
 spec-display: 10.1" 1280x800
 spec-touch: Capacitive Multi-touch + Wacom Digitizer (S-Pen)
