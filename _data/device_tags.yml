@@ -42,6 +42,9 @@
 - key: mobile-device
   label: Mobile Device
   comment: Small device running a mobile OS, typically on ARM architecture
+- key: android
+  label: Android
+  comment: Device running the Android OS
 - key: media-player
   label: Media Player
   comment: Portable device made for playing music, videos, and other media

@@ -3,6 +3,7 @@ layout: device
 title: Apple TV (2nd gen)
 image: images/TV-2nd.jpg
 type: Media Player
+tags: media-player
 manufacturer: Apple
 model: Apple TV (2nd generation)
 spec-storage: 8 GB flash
