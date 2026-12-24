@@ -8,10 +8,10 @@ module DeviceSpecs
             [
                 display_highlight(plain_spec(device["spec-display"])),
                 cpu_highlight(plain_spec(device["spec-cpu"])),
-                size_highlight("RAM", plain_spec(device["spec-ram"])),
-                size_highlight("Storage", plain_spec(device["spec-storage"])),
+                size_highlight("RAM", current_part(device["spec-ram"])),
+                size_highlight("Storage", current_part(device["spec-storage"])),
                 camera_highlight(plain_spec(device["spec-camera"])),
-                battery_highlight(plain_spec(device["spec-battery"]))
+                battery_highlight(current_part(device["spec-battery"]))
             ].compact
         end
 
@@ -33,6 +33,12 @@ module DeviceSpecs
         def plain_spec(value)
             return "" unless value.is_a?(String)
             value.gsub(/\[([^\]]*)\]\([^)]*\)/, '\1').gsub(/<[^>]*>/, "").gsub(/^\s*-\s+/, "").strip
+        end
+
+        # For upgraded parts, only the one in use: "Current: ..." or "Replacement: ..."
+        def current_part(value)
+            text = plain_spec(value)
+            text[/^(?:Current|Replacement):\s*(.+)$/i, 1] || text
         end
 
         def highlight(label, value, detail = nil)

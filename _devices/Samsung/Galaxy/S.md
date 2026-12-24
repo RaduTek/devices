@@ -23,5 +23,3 @@ spec-camera: |
 links: |
   - [GSMArena](https://www.gsmarena.com/samsung_i9000_galaxy_s-3115.php)
 ---
-
-This is the first smartphone running Android made by Samsung.

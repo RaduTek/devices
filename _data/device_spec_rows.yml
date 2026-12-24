@@ -11,6 +11,9 @@
 - key: release-date
   label: Release Date
   group: General
+- key: manufactured
+  label: Manufactured
+  group: General
 - key: spec-os
   label: Operating System
   group: Platform
