@@ -46,6 +46,30 @@ table li {
     margin: 0;
 }
 
+/* The logo text is wider than on the main site, shrink it when it doesn't fit */
+.page .header .logo-text {
+    width: 405px;
+}
+
+@media screen and (max-width: 700px) {
+    /* Leave room for the header links on the right */
+    .page .header .logo-text {
+        width: 230px;
+        width: calc(100% - 300px);
+        height: auto;
+        bottom: 32px;
+    }
+}
+
+@media screen and (max-width: 532px) {
+    /* The header links are below the logo */
+    .page .header .logo-text {
+        width: 200px;
+        width: calc(100% - 125px);
+        bottom: 50px;
+    }
+}
+
 /* Keep the sidebar in view while scrolling.
    "overflow: hidden" on an ancestor disables sticky positioning, so clip instead
    (flow-root still contains the floats). Older browsers keep the static sidebar. */
@@ -72,9 +96,16 @@ table li {
     text-decoration: underline;
 }
 
+/* Sidebar titles keep the heading color */
+.page .content .side h1 .title-link {
+    color: inherit;
+}
+
 /* Number of devices, next to the title in a heading */
 .heading-count {
     color: #8a939c;
+    font-size: 70%;
+    vertical-align: baseline;
 }
 
 .dark .heading-count {
@@ -212,35 +243,37 @@ table li {
     margin: 0;
 }
 
-/* Tiles with the main specs */
-.page .content main .device-highlights {
-    list-style: none;
+/* Main specs, all on one row. Scrolls sideways if the screen is too narrow. */
+.device-highlights {
     margin: 10px 0 0 0;
-    padding: 0;
-    overflow: hidden;
+    overflow-x: auto;
     border: 1px solid #ccc;
     border-radius: 6px;
 }
 
-.page.dark .content main .device-highlights {
+.dark .device-highlights,
+.dark .device-highlights li {
     border-color: #155963;
 }
 
-.device-highlights li {
-    float: left;
-    width: 33.33%;
-    height: 80px;
+.page .content main .device-highlights ul {
+    display: table;
+    width: 100%;
     margin: 0;
-    padding: 7px 10px;
-    overflow: hidden;
-    -moz-box-sizing: border-box;
-    box-sizing: border-box;
-    line-height: 1.2;
+    padding: 0;
+    list-style: none;
 }
 
-.device-highlights-2 li,
-.device-highlights-4 li {
-    width: 50%;
+.device-highlights li {
+    display: table-cell;
+    padding: 7px 8px;
+    border-left: 1px solid #ccc;
+    line-height: 1.2;
+    vertical-align: top;
+}
+
+.device-highlights li:first-child {
+    border-left: none;
 }
 
 .device-highlights span,
@@ -250,8 +283,18 @@ table li {
 
 .device-highlights strong {
     margin: 2px 0;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
+    white-space: nowrap;
+}
+
+/* CPU names are long, let them take two lines */
+.device-highlights .highlight-cpu {
+    min-width: 96px;
+}
+
+.device-highlights .highlight-cpu strong {
+    white-space: normal;
 }
 
 .highlight-label,
@@ -326,6 +369,47 @@ table li {
     color: #9aa7b2;
 }
 
+/* Summary page */
+.summary-table {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.content main .summary-table,
+.content main .summary-table tr,
+.content main .summary-table th,
+.content main .summary-table td {
+    border-width: 0;
+}
+
+.content main .summary-table tr {
+    border-bottom-width: 1px;
+}
+
+.summary-table th,
+.summary-table td {
+    padding: 6px 12px 6px 0;
+    text-align: left;
+    vertical-align: top;
+}
+
+.summary-table th {
+    color: #66707a;
+}
+
+.dark .summary-table th {
+    color: #9aa7b2;
+}
+
+.summary-table .summary-type {
+    white-space: nowrap;
+}
+
+.summary-table .summary-count {
+    padding-right: 24px;
+    text-align: right;
+}
+
 /* Other devices of the manufacturer */
 .device-related .device-grid-cell {
     width: 148px;
@@ -340,10 +424,6 @@ table li {
         float: none;
         display: block;
         margin: 0 0 10px 0;
-    }
-
-    .device-highlights li {
-        width: 50%;
     }
 
     .page .content main .spec-group h2 {

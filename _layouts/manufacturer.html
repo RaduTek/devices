@@ -11,8 +11,6 @@ coverflow: true
 
 <h1>{{ page.manufacturer }} <span class="heading-count">{{ manufacturer_devices | size }}</span></h1>
 
-<p><a href="{{ "/" | relative_url }}">View all devices</a></p>
-
 {% include manufacturer-devices.html devices=manufacturer_devices heading="h2" %}
 
 </section>

@@ -59,15 +59,17 @@ The others only get a short list next to the photo.
         {% if detailed %}
         {% assign highlights = page | device_highlights %}
         {% if highlights.size > 1 %}
-        <ul class="device-highlights device-highlights-{{ highlights.size }}">
-            {% for highlight in highlights %}
-            <li>
-                <span class="highlight-label">{{ highlight.label }}</span>
-                <strong>{{ highlight.value | escape }}</strong>
-                <span class="highlight-detail">{{ highlight.detail | escape }}</span>
-            </li>
-            {% endfor %}
-        </ul>
+        <div class="device-highlights">
+            <ul>
+                {% for highlight in highlights %}
+                <li class="highlight-{{ highlight.label | downcase }}">
+                    <span class="highlight-label">{{ highlight.label }}</span>
+                    <strong>{{ highlight.value | escape }}</strong>
+                    <span class="highlight-detail">{{ highlight.detail | escape }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
         {% endif %}
         {% endif %}
 
