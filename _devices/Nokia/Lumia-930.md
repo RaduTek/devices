@@ -5,6 +5,7 @@ image: images/Lumia-930.jpg
 manufacturer: Nokia
 type: Smartphone
 tags: mobile-device smartphone
+release-date: 2014
 spec-os: Windows Phone 8.1
 spec-chipset: Qualcomm MSM8974 Snapdragon 800
 spec-cpu: Quad-core 2.2 GHz Krait 400

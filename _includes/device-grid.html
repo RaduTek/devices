@@ -2,19 +2,24 @@
 Grid of device cards. Devices with a model come first, each group is sorted by release date.
 Parameters:
     devices: array of devices to show
+    sorted: true to keep the order of the array
 {% endcomment %}
+{% if include.sorted %}
+{% assign grid_devices = include.devices %}
+{% else %}
 {% assign with_model = include.devices | where_exp: "device", "device.model != nil" | where_exp: "device", "device.model != ''" | sort_natural: "model" | sort: "release-date" %}
 {% assign without_model_nil = include.devices | where_exp: "device", "device.model == nil" | sort_natural: "title" | sort: "release-date" %}
 {% assign without_model_empty = include.devices | where_exp: "device", "device.model == ''" | sort_natural: "title" | sort: "release-date" %}
 {% assign grid_devices = with_model | concat: without_model_nil | concat: without_model_empty %}
+{% endif %}
 {% comment %} No whitespace between the cells: it would take up space, as they are inline blocks. {% endcomment %}
 <div class="device-grid">
     {%- for device in grid_devices -%}
     <div class="device-grid-cell"><div class="device-grid-card card">
-        {% if device.thumbnail or device.image %}
+        {% if device.thumbnail_url %}
         <div class="device-grid-image">
             <a href="{{ device.url | relative_url }}" class="device-grid-image-link device-grid-classic-image">
-                <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
+                <img src="{{ device.thumbnail_url | relative_url }}" alt="Image" loading="lazy">
             </a>
         </div>
         {% endif %}

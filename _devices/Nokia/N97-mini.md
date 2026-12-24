@@ -5,6 +5,7 @@ image: images/N97-mini.jpg
 manufacturer: Nokia
 type: Smartphone
 tags: mobile-device smartphone
+release-date: 2009
 spec-os: Symbian 9.4, Series 60 release 5
 spec-cpu: 434 MHz ARM 11
 spec-display: 3.2" 360x640

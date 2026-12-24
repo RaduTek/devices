@@ -6,6 +6,7 @@ type: Media Player
 tags: media-player
 manufacturer: Apple
 model: A1218 (EMC 2123)
+release-date: 2007
 spec-cpu: Intel Pentium M (1.0 GHz)
 spec-gpu: Nvidia GeForce Go 7300
 spec-ram: 256 MB

@@ -2,12 +2,14 @@
 Cover Flow viewer, filled in by coverflow.js from devices.json.
 Shown above the sidebar on pages and layouts that have "coverflow: true", closed until its button is pressed.
 On manufacturer and device type pages, coverflow.js only keeps the devices matching the data-filter attributes.
+With "coverflow_order: page" in the layout, the devices are in the same order as on the page.
 {% endcomment %}
 <div class="coverflow-drawer" id="coverflow-drawer">
 <div class="coverflow" id="coverflow" data-source="{{ "/devices.json" | relative_url }}"
     {%- if page.manufacturer %} data-filter-key="manufacturer" data-filter-value="{{ page.manufacturer | escape }}"
     {%- elsif page.device_type %} data-filter-key="tags" data-filter-value="{{ page.device_type.key | escape }}"
-    {%- endif %}>
+    {%- endif %}
+    {%- if layout.coverflow_order %} data-order="{{ layout.coverflow_order }}"{% endif %}>
     <div class="coverflow-stage"></div>
     <div class="coverflow-caption">
         <a class="coverflow-title" href="#">&nbsp;</a>

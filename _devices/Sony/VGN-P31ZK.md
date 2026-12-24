@@ -2,11 +2,15 @@
 layout: device
 permalink: /Sony/VGN-P31ZK/
 title: VAIO VGN-P31ZK
-image: images/VGN-P31ZK.jpg
+image: images/Vaio-P-Red-Front.jpg
+gallery: 
+    - images/Vaio-P-Red-Front.jpg
+    - images/Vaio-P-Red-Closed.jpg
 manufacturer: Sony
 type: Laptop
 tags: computer laptop umpc
 model: VGN-P31ZK
+release-date: 2009
 spec-cpu: Intel Atom Z540
 spec-gpu: Intel GMA 500
 spec-chipset: Intel US15W

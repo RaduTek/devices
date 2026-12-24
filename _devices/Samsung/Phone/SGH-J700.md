@@ -5,6 +5,7 @@ image: images/SGH-J700.jpg
 type: Feature Phone
 tags: feature-phone
 manufacturer: Samsung
+release-date: 2008
 ---
 
 ## Origin Story

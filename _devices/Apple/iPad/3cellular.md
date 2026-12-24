@@ -22,4 +22,12 @@ spec-ports: |
     - 30-pin docking connector
     - Headphone jack
 spec-color: White
+release-date: 2012-03-16
+spec-gpu: PowerVR SGX543MP4
+spec-touch: Capacitive Multi-touch
+spec-gps: true
+spec-sensor: Accelerometer, gyroscope, compass, ambient light
+spec-battery: 11560 mAh (42.5 Wh)
+spec-dimensions: 241.2 x 185.7 x 9.4 mm
+spec-weight: 662 g
 ---

@@ -6,5 +6,6 @@ manufacturer: Samsung
 brand: Galaxy
 type: Smartphone
 tags: mobile-device smartphone android
+release-date: 2015
 spec-os: Android
 ---

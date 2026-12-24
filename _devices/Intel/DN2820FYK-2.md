@@ -6,6 +6,7 @@ type: Desktop
 tags: computer desktop mini-pc
 manufacturer: Intel
 model: NUC DN2820FYK
+release-date: 2014
 spec-ram: 4 GB DDR3L
 spec-cpu: |
     [Intel Celeron N2820](https://www.intel.com/content/www/us/en/products/sku/79052/intel-celeron-processor-n2820-1m-cache-up-to-2-39-ghz/specifications.html)

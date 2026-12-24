@@ -4,7 +4,12 @@ title: Samsung Q1 Ultra EX
 manufacturer: Samsung
 type: Tablet
 tags: computer tablet umpc
-image: Q1u.jpg
+release-date: 2007
+image: Q1u-Front.jpg
+gallery:
+    - Q1u-Front.jpg
+    - Q1u-Side.jpg
+    - Q1u-Side2.jpg
 spec-cpu: Intel Stealey A100 (600 MHz)
 spec-chipset: Intel 915
 spec-gpu: Intel GMA 950

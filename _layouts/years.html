@@ -1,0 +1,48 @@
+---
+layout: sidebar
+coverflow: true
+coverflow_order: page
+---
+
+{% assign years = site.devices | group_by_release_year: page.order %}
+
+<main>
+
+<section>
+
+<h1>Devices by Release Year <span class="heading-count">{{ site.devices | size }}</span></h1>
+
+<p class="sort-links">
+    {% if page.order == "newest" %}
+    <a href="{{ '/years/' | relative_url }}">Oldest first</a> | <span class="current">Newest first</span>
+    {% else %}
+    <span class="current">Oldest first</span> | <a href="{{ '/years/newest/' | relative_url }}">Newest first</a>
+    {% endif %}
+</p>
+
+{% comment %}
+Years that don't fill a row share it with the next ones, see .device-section in devices.css.
+No whitespace between the sections: it would take up space, as they are inline blocks.
+The devices without a release date are collapsed. Browsers without <details> always show them.
+{% endcomment %}
+<div class="device-sections">
+{%- for year in years -%}
+{%- if year.name == "Unknown" -%}
+</div>
+<details class="device-collapsible">
+<summary><h2 id="{{ year.name | slugify }}">{{ year.name }} <span class="heading-count">{{ year.items | size }}</span></h2></summary>
+{% include device-grid.html devices=year.items sorted=true %}
+</details>
+<div>
+{%- else -%}
+<div class="device-section device-section-{{ year.items | size }}">
+<h2 id="{{ year.name | slugify }}">{{ year.name }} <span class="heading-count">{{ year.items | size }}</span></h2>
+{% include device-grid.html devices=year.items sorted=true %}
+</div>
+{%- endif -%}
+{%- endfor -%}
+</div>
+
+</section>
+
+</main>

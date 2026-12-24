@@ -5,6 +5,7 @@ image: images/E5-plus.jpg
 manufacturer: Motorola
 type: Smartphone
 tags: mobile-device smartphone android
+release-date: 2018
 spec-os: Android 8.0 Oreo
 ---
 

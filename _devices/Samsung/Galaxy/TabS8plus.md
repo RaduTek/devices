@@ -6,6 +6,7 @@ manufacturer: Samsung
 brand: Galaxy Tab
 type: Tablet
 tags: mobile-device tablet android
+release-date: 2022
 spec-os: Android
 ---
 

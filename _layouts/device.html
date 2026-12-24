@@ -24,10 +24,20 @@ The others only get a short list next to the photo.
 <h1><a href="{{ page.url | absolute_url }}" class="title-link" title="Permalink">{{ page.title }}</a></h1>
 
 <div class="device-hero">
-    {% if page.image %}
-    <span class="device-photo">
-        <img src="../{{ page.image }}" alt="{{ page.title }}" />
-    </span>
+    {% if page.photos.size > 0 %}
+    {% comment %} Without JavaScript, the links open the images. {% endcomment %}
+    <div class="device-photos" id="device-photos" data-title="{{ page.title | escape }}">
+        {% for photo in page.photos %}
+        {% if forloop.first %}
+        <a href="{{ photo.full | relative_url }}" class="device-photo" title="View full screen"><img src="{{ photo.medium | relative_url }}" alt="{{ page.title | escape }}"></a>
+        {% if page.photos.size > 1 %}<div class="device-photo-list">{% endif %}
+        {% else %}
+        <a href="{{ photo.full | relative_url }}" class="device-photo" title="View full screen"><img src="{{ photo.small | relative_url }}" alt="{{ page.title | escape }}, image {{ forloop.index }}"></a>
+        {% endif %}
+        {% endfor %}
+        {% if page.photos.size > 1 %}</div>{% endif %}
+    </div>
+    <script src="{{ "/assets/js/gallery.js" | relative_url }}"></script>
     {% endif %}
 
     <div class="device-summary">

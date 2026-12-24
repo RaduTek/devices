@@ -6,6 +6,7 @@ type: Desktop
 tags: computer desktop mini-pc
 manufacturer: Intel
 model: NUC5i3RYK
+release-date: 2015
 spec-ram: 8 GB DDR3L
 spec-cpu: |
     [Intel i3-5010U @ 2.1 GHz](https://www.intel.com/content/www/us/en/products/sku/84697/intel-core-i35010u-processor-3m-cache-2-10-ghz/specifications.html)

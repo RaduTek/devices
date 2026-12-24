@@ -179,6 +179,26 @@
         });
     }
 
+    // Sorts the devices in the order of their first links on the page, the ones without a link go last
+    function sortByPage(devices) {
+        var order = {};
+        var count = 0;
+        $(".device-grid a").each(function () {
+            var url = $(this).attr("href");
+            if (!order.hasOwnProperty(url)) {
+                order[url] = count++;
+            }
+        });
+
+        function place(device) {
+            return order.hasOwnProperty(device.url) ? order[device.url] : count;
+        }
+
+        return devices.sort(function (a, b) {
+            return place(a) - place(b);
+        });
+    }
+
     function CoverFlow($root, devices) {
         var $document = $(document);
         var $stage = $root.find(".coverflow-stage");
@@ -237,10 +257,6 @@
             }
         }
 
-        function imageUrl(device) {
-            return device.url + "../" + (device.thumbnail || device.image);
-        }
-
         function createItem(index) {
             var device = devices[index];
             var $item = $("<div class='coverflow-item'></div>");
@@ -286,7 +302,7 @@
             };
             img.alt = device.title;
             img.draggable = false;
-            img.src = imageUrl(device);
+            img.src = device.thumbnail;
 
             $item.data("index", index).appendTo($stage);
             if (useCanvas) {
@@ -475,7 +491,7 @@
         function fillCard(device) {
             var highlights = device.highlights || [];
             var $specs = $("<ul></ul>");
-            var $image = $("<img alt='' draggable='false'>").on("error", function () { $image.remove(); }).attr("src", imageUrl(device));
+            var $image = $("<img alt='' draggable='false'>").on("error", function () { $image.remove(); }).attr("src", device.thumbnail);
 
             // Something to show for devices without specs
             if (highlights.length < 3) {
@@ -932,6 +948,9 @@
             loading = true;
             $.getJSON($root.attr("data-source")).done(function (devices) {
                 devices = filterDevices(devices, $root.attr("data-filter-key"), $root.attr("data-filter-value"));
+                if ($root.attr("data-order") === "page") {
+                    devices = sortByPage(devices);
+                }
                 if (!devices.length) {
                     $root.find(".coverflow-meta").text("There are no devices to show.");
                     return;

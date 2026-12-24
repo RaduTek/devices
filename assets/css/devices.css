@@ -51,11 +51,11 @@ table li {
     width: 405px;
 }
 
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 770px) {
     /* Leave room for the header links on the right */
     .page .header .logo-text {
-        width: 230px;
-        width: calc(100% - 300px);
+        width: 165px;
+        width: calc(100% - 365px);
         height: auto;
         bottom: 32px;
     }
@@ -96,6 +96,31 @@ table li {
     text-decoration: underline;
 }
 
+/* Section that opens when its title is clicked. The title is inline, to be next to the arrow. */
+.device-collapsible summary {
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #ddd;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+    color: #145392;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.dark .device-collapsible summary {
+    border-color: #3A495E;
+    border-color: rgba(85, 102, 136, 0.8);
+    color: #aef;
+}
+
+.page .content main .device-collapsible h2 {
+    display: inline;
+}
+
+/* Links that change the order of the devices, the current one is not a link */
+.sort-links .current {
+    font-weight: bold;
+}
+
 /* Sidebar titles keep the heading color */
 .page .content .side h1 .title-link {
     color: inherit;
@@ -126,11 +151,14 @@ table li {
     column-gap: 8px;
 }
 
+/* Long names wrap. Inline blocks are never split between the columns,
+   also in browsers without "break-inside". */
 .side-list li {
-    white-space: nowrap;
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-    break-inside: avoid;
+    display: inline-block;
+    *display: inline; /* IE 7 */
+    *zoom: 1;
+    width: 100%;
+    vertical-align: top;
 }
 
 .side-list .heading-count {
@@ -204,6 +232,139 @@ table li {
     }
 }
 
+/* Titled grids: brands of a manufacturer, release years. A section is as wide as the devices in it
+   (device-section-<count>), so the ones that don't fill a row share it. The rest take the full width.
+   The number of columns has to match the one of the device grid above. */
+.device-sections {
+    margin: 0 -5px;
+}
+
+.device-section {
+    display: inline-block;
+    *display: inline; /* IE 7 */
+    *zoom: 1;
+    width: 100%;
+    vertical-align: top;
+}
+
+.device-section .device-grid {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Always on one line, to keep the cards on a row aligned */
+.page .content main .device-section h2,
+.page .content main .device-section h3 {
+    margin: 0 5px 8px 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Same line as the other h2 titles, which are directly in the section */
+.page .content main .device-section h2 {
+    border-bottom: 1px dashed #ddd;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
+}
+
+.page.dark .content main .device-section h2 {
+    border-color: #3A495E;
+    border-color: rgba(85, 102, 136, 0.8);
+}
+
+/* Same height for the cards on a row, across sections */
+@supports (flex-wrap: wrap) {
+    .device-sections {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .device-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .device-section .device-grid {
+        flex: 1 0 auto;
+    }
+}
+
+.device-section-1 {
+    width: 33.3%;
+}
+
+.device-section-1 .device-grid-cell {
+    width: 100%;
+}
+
+.device-section-2 {
+    width: 66.6%;
+}
+
+.device-section-2 .device-grid-cell {
+    width: 50%;
+}
+
+@media screen and (min-width: 1350px) {
+    .device-section-1 {
+        width: 25%;
+    }
+
+    .device-section-2 {
+        width: 50%;
+    }
+
+    .device-section-3 {
+        width: 75%;
+    }
+
+    .device-section-3 .device-grid-cell {
+        width: 33.3%;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .device-section-1 {
+        width: 20%;
+    }
+
+    .device-section-2 {
+        width: 40%;
+    }
+
+    .device-section-3 {
+        width: 60%;
+    }
+
+    .device-section-4 {
+        width: 80%;
+    }
+
+    .device-section-4 .device-grid-cell {
+        width: 25%;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 869px) {
+    .device-section-1 {
+        width: 50%;
+    }
+
+    .device-section-2 {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 559px) {
+    .device-section-1 {
+        width: 50%;
+    }
+
+    .device-section-2 {
+        width: 100%;
+    }
+}
+
 .device-grid-cell p {
     margin: 0;
 }
@@ -249,9 +410,14 @@ table li {
     margin-bottom: 12px;
 }
 
-.device-photo {
+.device-photos {
     float: left;
+    width: 246px;
     margin: 0 16px 4px 0;
+}
+
+.device-photo {
+    display: block;
     border: 1px solid #ccc;
     border-radius: 3px;
     background-color: white;
@@ -262,8 +428,245 @@ table li {
 .device-photo img {
     display: block;
     margin: 0 auto;
-    max-width: 220px;
+    max-width: 100%;
     max-height: 260px;
+}
+
+/* The other images in the gallery, four on a row */
+.device-photo-list {
+    margin: 6px -3px 0 -3px;
+    overflow: hidden;
+}
+
+.device-photo-list .device-photo {
+    float: left;
+    width: 51px;
+    height: 51px;
+    margin: 0 3px 6px 3px;
+    line-height: 51px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.device-photo-list .device-photo img {
+    display: inline;
+    max-height: 51px;
+    vertical-align: middle;
+}
+
+/* Full screen gallery, added by gallery.js */
+.gallery {
+    position: fixed;
+    z-index: 11000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    background-color: #000;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    -ms-touch-action: pinch-zoom;
+    touch-action: pinch-zoom;
+    -webkit-animation: gallery-fade-in 0.2s ease-out;
+    animation: gallery-fade-in 0.2s ease-out;
+}
+
+/* Removed by gallery.js after the animation, or immediately in browsers without animations */
+.gallery-closing {
+    -webkit-animation: gallery-fade-out 0.2s ease-in forwards;
+    animation: gallery-fade-out 0.2s ease-in forwards;
+}
+
+@-webkit-keyframes gallery-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gallery-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@-webkit-keyframes gallery-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes gallery-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Covers the screen and has the image, the old and the new one move together */
+.gallery-slide {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.gallery-from-right {
+    -webkit-animation: gallery-from-right 0.2s ease-in-out;
+    animation: gallery-from-right 0.2s ease-in-out;
+}
+
+.gallery-from-left {
+    -webkit-animation: gallery-from-left 0.2s ease-in-out;
+    animation: gallery-from-left 0.2s ease-in-out;
+}
+
+.gallery-to-left {
+    -webkit-animation: gallery-to-left 0.2s ease-in-out forwards;
+    animation: gallery-to-left 0.2s ease-in-out forwards;
+}
+
+.gallery-to-right {
+    -webkit-animation: gallery-to-right 0.2s ease-in-out forwards;
+    animation: gallery-to-right 0.2s ease-in-out forwards;
+}
+
+@-webkit-keyframes gallery-from-right {
+    from { -webkit-transform: translateX(100%); }
+    to { -webkit-transform: translateX(0); }
+}
+
+@keyframes gallery-from-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@-webkit-keyframes gallery-from-left {
+    from { -webkit-transform: translateX(-100%); }
+    to { -webkit-transform: translateX(0); }
+}
+
+@keyframes gallery-from-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@-webkit-keyframes gallery-to-left {
+    from { -webkit-transform: translateX(0); }
+    to { -webkit-transform: translateX(-100%); }
+}
+
+@keyframes gallery-to-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@-webkit-keyframes gallery-to-right {
+    from { -webkit-transform: translateX(0); }
+    to { -webkit-transform: translateX(100%); }
+}
+
+@keyframes gallery-to-right {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery,
+    .gallery-closing,
+    .gallery-slide {
+        -webkit-animation: none;
+        animation: none;
+    }
+}
+
+.gallery-open {
+    overflow: hidden; /* on the page behind it */
+}
+
+.gallery-image {
+    position: absolute;
+    max-width: none;
+    cursor: pointer;
+    cursor: -webkit-zoom-in;
+    cursor: zoom-in;
+}
+
+.gallery-zoomed .gallery-image {
+    cursor: move;
+    cursor: -webkit-grab;
+    cursor: grab;
+}
+
+.gallery-zoomed .gallery-image:active {
+    cursor: move;
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
+}
+
+.gallery-message,
+.gallery-caption {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    text-align: center;
+}
+
+.gallery-message {
+    top: 48%;
+    color: #aab3bd;
+}
+
+.gallery-caption {
+    bottom: 14px;
+    font-size: 14px;
+    line-height: 20px;
+    text-shadow: 0 0 3px #000, 0 0 6px #000; /* visible over zoomed images */
+}
+
+.gallery-button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #aab3bd;
+    font: 36px/48px Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-shadow: 0 0 3px #000, 0 0 6px #000; /* visible over white images */
+    cursor: pointer;
+}
+
+.gallery-button:hover,
+.gallery-button:focus {
+    color: #fff;
+}
+
+.gallery-close {
+    top: 4px;
+    right: 4px;
+}
+
+.gallery-zoom {
+    top: 4px;
+    right: 56px;
+}
+
+.gallery-prev,
+.gallery-next {
+    top: 50%;
+    height: 96px;
+    margin-top: -48px;
+    font-size: 54px;
+    line-height: 90px;
+}
+
+.gallery-prev {
+    left: 4px;
+}
+
+.gallery-next {
+    right: 4px;
 }
 
 .device-summary {
@@ -480,9 +883,9 @@ table li {
 }
 
 @media screen and (max-width: 600px) {
-    .device-photo {
+    .device-photos {
         float: none;
-        display: block;
+        width: auto;
         margin: 0 0 10px 0;
     }
 

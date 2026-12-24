@@ -34,6 +34,9 @@
   label: Netbook
 - key: mini-pc
   label: Mini PC
+- key: sbc
+  label: Single-Board Computer
+  comment: Complete computer on a single circuit board, typically on ARM architecture
 - key: thin-client
   label: Thin Client
 - key: umpc
