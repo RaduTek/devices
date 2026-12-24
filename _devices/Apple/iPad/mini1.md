@@ -24,6 +24,12 @@ spec-ports: |
     - Audio Jack
 links: |
     - [GSMArena](https://www.gsmarena.com/apple_ipad_mini_wi_fi-5070.php)
+release-date: 2012-11-02
+spec-touch: Capacitive Multi-touch
+spec-sensor: Accelerometer, gyroscope, compass, ambient light
+spec-battery: 4490 mAh (16.7 Wh)
+spec-dimensions: 200 x 134.7 x 7.2 mm
+spec-weight: 308 g
 ---
 
 ## Notes
