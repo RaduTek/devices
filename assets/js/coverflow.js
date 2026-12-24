@@ -237,10 +237,6 @@
             }
         }
 
-        function imageUrl(device) {
-            return device.url + "../" + (device.thumbnail || device.image);
-        }
-
         function createItem(index) {
             var device = devices[index];
             var $item = $("<div class='coverflow-item'></div>");
@@ -286,7 +282,7 @@
             };
             img.alt = device.title;
             img.draggable = false;
-            img.src = imageUrl(device);
+            img.src = device.thumbnail;
 
             $item.data("index", index).appendTo($stage);
             if (useCanvas) {
@@ -475,7 +471,7 @@
         function fillCard(device) {
             var highlights = device.highlights || [];
             var $specs = $("<ul></ul>");
-            var $image = $("<img alt='' draggable='false'>").on("error", function () { $image.remove(); }).attr("src", imageUrl(device));
+            var $image = $("<img alt='' draggable='false'>").on("error", function () { $image.remove(); }).attr("src", device.thumbnail);
 
             // Something to show for devices without specs
             if (highlights.length < 3) {

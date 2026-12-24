@@ -249,9 +249,14 @@ table li {
     margin-bottom: 12px;
 }
 
-.device-photo {
+.device-photos {
     float: left;
+    width: 246px;
     margin: 0 16px 4px 0;
+}
+
+.device-photo {
+    display: block;
     border: 1px solid #ccc;
     border-radius: 3px;
     background-color: white;
@@ -262,8 +267,117 @@ table li {
 .device-photo img {
     display: block;
     margin: 0 auto;
-    max-width: 220px;
+    max-width: 100%;
     max-height: 260px;
+}
+
+/* The other images in the gallery, four on a row */
+.device-photo-list {
+    margin: 6px -3px 0 -3px;
+    overflow: hidden;
+}
+
+.device-photo-list .device-photo {
+    float: left;
+    width: 51px;
+    height: 51px;
+    margin: 0 3px 6px 3px;
+    line-height: 51px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.device-photo-list .device-photo img {
+    display: inline;
+    max-height: 51px;
+    vertical-align: middle;
+}
+
+/* Full screen gallery, added by gallery.js */
+.gallery {
+    position: fixed;
+    z-index: 11000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    background-color: #000;
+    background-color: rgba(0, 0, 0, 0.92);
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    -ms-touch-action: pinch-zoom;
+    touch-action: pinch-zoom;
+}
+
+.gallery-open {
+    overflow: hidden; /* on the page behind it */
+}
+
+.gallery-image {
+    position: absolute;
+    cursor: default;
+}
+
+.gallery-message,
+.gallery-caption {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    text-align: center;
+}
+
+.gallery-message {
+    top: 48%;
+    color: #aab3bd;
+}
+
+.gallery-caption {
+    bottom: 14px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.gallery-button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #aab3bd;
+    font: 36px/48px Arial, Helvetica, sans-serif;
+    text-align: center;
+    text-shadow: 0 0 3px #000, 0 0 6px #000; /* visible over white images */
+    cursor: pointer;
+}
+
+.gallery-button:hover,
+.gallery-button:focus {
+    color: #fff;
+}
+
+.gallery-close {
+    top: 4px;
+    right: 4px;
+}
+
+.gallery-prev,
+.gallery-next {
+    top: 50%;
+    height: 96px;
+    margin-top: -48px;
+    font-size: 54px;
+    line-height: 90px;
+}
+
+.gallery-prev {
+    left: 4px;
+}
+
+.gallery-next {
+    right: 4px;
 }
 
 .device-summary {
@@ -480,9 +594,9 @@ table li {
 }
 
 @media screen and (max-width: 600px) {
-    .device-photo {
+    .device-photos {
         float: none;
-        display: block;
+        width: auto;
         margin: 0 0 10px 0;
     }
 

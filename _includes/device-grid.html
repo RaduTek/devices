@@ -11,10 +11,10 @@ Parameters:
 <div class="device-grid">
     {%- for device in grid_devices -%}
     <div class="device-grid-cell"><div class="device-grid-card card">
-        {% if device.thumbnail or device.image %}
+        {% if device.thumbnail_url %}
         <div class="device-grid-image">
             <a href="{{ device.url | relative_url }}" class="device-grid-image-link device-grid-classic-image">
-                <img src="{{ device.url | relative_url }}../{{ device.thumbnail | default: device.image }}" alt="Image">
+                <img src="{{ device.thumbnail_url | relative_url }}" alt="Image" loading="lazy">
             </a>
         </div>
         {% endif %}
