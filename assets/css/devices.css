@@ -151,11 +151,14 @@ table li {
     column-gap: 8px;
 }
 
+/* Long names wrap. Inline blocks are never split between the columns,
+   also in browsers without "break-inside". */
 .side-list li {
-    white-space: nowrap;
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-    break-inside: avoid;
+    display: inline-block;
+    *display: inline; /* IE 7 */
+    *zoom: 1;
+    width: 100%;
+    vertical-align: top;
 }
 
 .side-list .heading-count {

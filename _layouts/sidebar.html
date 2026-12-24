@@ -11,7 +11,7 @@ layout: default
             {% assign manufacturers = site.devices | sort_natural: "manufacturer" | group_by: "manufacturer" %}
             {% for manufacturer in manufacturers %}
             {% assign manufacturer_device_count = manufacturer.items | size %}
-            <li{% if page.manufacturer == manufacturer.name %} class="current"{% endif %}><a href="{% if page.url == "/" %}#{{ manufacturer.name | slugify }}{% else %}{{ manufacturer.name | manufacturer_url }}{% endif %}">{{ manufacturer.name }}</a> <span class="heading-count">{{ manufacturer_device_count }}</span></li>
+            <li{% if page.manufacturer == manufacturer.name %} class="current"{% endif %}><a href="{% if page.url == "/" %}#{{ manufacturer.name | slugify }}{% else %}{{ manufacturer.name | manufacturer_url }}{% endif %}">{{ manufacturer.name }}</a>&nbsp;<span class="heading-count">{{ manufacturer_device_count }}</span></li>
             {% endfor %}
         </ul>
     </section>
@@ -19,7 +19,7 @@ layout: default
         <h1><a href="{{ '/summary' | relative_url }}" class="title-link" title="See a summary of all device types">Device Types</a></h1>
         <ul class="side-list">
             {% for type in site.data.device_types %}
-            <li{% if page.device_type.key == type.key or page.tags contains type.key %} class="current"{% endif %}><a href="{{ type.url | relative_url }}">{{ type.label }}</a> <span class="heading-count">{{ type.count }}</span></li>
+            <li{% if page.device_type.key == type.key or page.tags contains type.key %} class="current"{% endif %}><a href="{{ type.url | relative_url }}">{{ type.label }}</a>&nbsp;<span class="heading-count">{{ type.count }}</span></li>
             {% endfor %}
         </ul>
     </section>
