@@ -100,8 +100,9 @@
     overflow: hidden;
     color: #fff;
     background-color: #000;
-    background: -webkit-linear-gradient(top, #000 0%, #000 80%, #15181c 100%);
-    background: linear-gradient(to bottom, #000 0%, #000 80%, #15181c 100%);
+    /* Black behind the whole stage, because the reflections fade to black */
+    background: -webkit-linear-gradient(top, #000 0%, #000 88%, #15181c 100%);
+    background: linear-gradient(to bottom, #000 0%, #000 88%, #15181c 100%);
     border: 1px solid #5a6068;
     border-radius: 10px 10px 0 0; /* same as the page container */
     -webkit-user-select: none;
@@ -111,9 +112,10 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+/* Reaches behind the caption, which lies over the reflections */
 .coverflow-stage {
     position: relative;
-    height: 330px;
+    height: 372px;
     overflow: hidden;
     -ms-touch-action: pan-y;
     touch-action: pan-y;
@@ -123,7 +125,7 @@
 .coverflow-item {
     display: block;
     position: absolute;
-    top: 26px;
+    top: 34px;
     left: 50%;
     width: 240px;
     height: 240px;
@@ -210,8 +212,8 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.68) 0, #000 64px);
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0, #000 64px);
+    background: -webkit-linear-gradient(top, rgba(0, 0, 0, 0.68) 0, #000 96px);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0, #000 96px);
 }
 
 /* Back of the center cover, with the highlights of the device. The script sets its size,
@@ -332,13 +334,16 @@
 }
 
 .coverflow-flat .coverflow-stage {
-    height: 280px;
+    height: 322px;
 }
 
 /* The script sets the width in pixels, minus the padding */
 .coverflow-caption {
     position: relative;
+    z-index: 4000; /* above the covers, below the card */
     height: 42px;
+    margin-top: -42px;
+    pointer-events: none; /* for the stage behind it, except for the link */
     padding: 0 15px;
     overflow: hidden;
     line-height: 20px;
@@ -361,6 +366,7 @@
 }
 
 .coverflow-title {
+    pointer-events: auto;
     display: inline-block;
     max-width: 100%;
     color: #fff;
@@ -586,7 +592,7 @@
     }
 
     .coverflow-stage {
-        height: 250px;
+        height: 292px;
     }
 
     .coverflow-item {
@@ -597,7 +603,7 @@
     }
 
     .coverflow-flat .coverflow-stage {
-        height: 205px;
+        height: 247px;
     }
 
     .coverflow-scrollbar {
@@ -640,13 +646,13 @@
     border: 0;
     border-radius: 0;
     background: #000;
-    background: linear-gradient(to bottom, #000 0, #000 calc(100% - 100px), #15181c 100%);
+    background: linear-gradient(to bottom, #000 0, #000 calc(100% - 50px), #15181c 100%);
 }
 
 .coverflow-fullscreen .coverflow-stage {
     position: absolute;
     top: 0;
-    bottom: 100px;
+    bottom: 50px;
     left: 0;
     width: 100%;
     height: auto;
@@ -683,11 +689,11 @@
 /* Larger caption and controls, about 1.5 times, where the screen has room for them */
 @media screen and (min-width: 700px) and (min-height: 600px) {
     .coverflow-fullscreen {
-        background: linear-gradient(to bottom, #000 0, #000 calc(100% - 134px), #15181c 100%);
+        background: linear-gradient(to bottom, #000 0, #000 calc(100% - 64px), #15181c 100%);
     }
 
     .coverflow-fullscreen .coverflow-stage {
-        bottom: 134px;
+        bottom: 64px;
     }
 
     .coverflow-fullscreen .coverflow-caption {

@@ -21,7 +21,7 @@
     var KEEP_CANVAS = 35;     // covers farther than this from the center one are removed, to free the memory
     var DRAW_INTERVAL = 150;  // in ms, between covers that have to be drawn while moving
     var CANVAS_SIZE = 512;    // longest side of the image on the canvas, in pixels
-    var REFLECTION = 64;      // height of the reflection on the canvas, in px on the page, as in .coverflow-fade
+    var REFLECTION = 96;      // height of the reflection on the canvas, in px on the page, as in .coverflow-fade
     var BLACK_PIXEL = "data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=";
     var START = 0;            // first device shown, so that both sides have covers
 
@@ -206,6 +206,7 @@
         var flip = 0;             // from 0, the front, to 1, the card on its back
         var flipTarget = 0;
         var card = null;          // size and position of the card, set by layoutCard()
+        var captionOpacity = 1;
         var itemTop, stageHeight;
         var size, stageWidth, thumbRange;
 
@@ -460,11 +461,11 @@
         }
 
         function layoutCard() {
-            var side = Math.round(Math.min(stageWidth - 24, stageHeight - 24, size * 1.35));
+            var side = Math.round(Math.min(stageWidth - 24, stageHeight - 24, size * 1.45));
             card = { width: side, height: side, top: Math.round((stageHeight - side) / 2) };
             // The sizes inside of the card are relative to its font
             $card.css({ width: side, height: side, top: card.top, marginLeft: -side / 2,
-                fontSize: Math.min(side / 20, 14 * Math.max(1, size / 240)).toFixed(1) + "px" });
+                fontSize: Math.min(side / 20, 16 * Math.max(1, size / 240)).toFixed(1) + "px" });
             if (transformName) {
                 // The same point as the center of the cover, so that both have the same perspective
                 $card[0].style[transformName + "Origin"] = "50% " + (itemTop + size / 2 - card.top) + "px";
@@ -528,6 +529,15 @@
             }
         }
 
+        // The card lies over the caption, which is gone by the time the card faces the front
+        function fadeCaption() {
+            var opacity = flipped === -1 ? 1 : clamp(1 - flip * 2, 0, 1);
+            if (opacity !== captionOpacity) {
+                captionOpacity = opacity;
+                $caption.css({ opacity: opacity, visibility: opacity ? "" : "hidden" });
+            }
+        }
+
         function isOpen() {
             return flipped !== -1 && flipTarget === 1;
         }
@@ -555,6 +565,8 @@
                     }
                 }
             }
+
+            fadeCaption();
 
             x = Math.round(last ? position / last * thumbRange : 0);
             if (x !== thumbX) {
