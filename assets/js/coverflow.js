@@ -491,7 +491,7 @@
         function scrollIntoView(duration) {
             var $window = $(window);
             var current = $window.scrollTop();
-            var top = $drawer.parent().offset().top; // the margin of the drawer itself is being animated
+            var top = $drawer.parent().offset().top;
             var bottom = top + $root.outerHeight() + $toggle.outerHeight() + 8;
             var position = Math.min(Math.max(current, bottom - $window.height()), top);
 
@@ -517,8 +517,10 @@
             $drawer.stop(true);
             stopScrolling();
 
+            // Only the height, slideDown and slideUp also animate the margins that hold the drawer
+            // over the border of the page container, which moves its top edge
             if (open) {
-                $drawer.slideDown(duration, function () {
+                $drawer.animate({ height: "show" }, duration, function () {
                     focusOn($root.find(".coverflow-thumb"));
                 });
                 scrollIntoView(duration);
@@ -527,7 +529,7 @@
                 }
                 load(true);
             } else {
-                $drawer.slideUp(duration);
+                $drawer.animate({ height: "hide" }, duration);
             }
         });
 

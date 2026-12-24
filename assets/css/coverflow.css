@@ -20,8 +20,9 @@
     overflow: hidden;
 }
 
+/* The bottom margin makes up for the top one, so that nothing moves when the drawer appears at zero height */
 .coverflow-box-shadow .coverflow-drawer {
-    margin: -1px -1px 0;
+    margin: -1px -1px 1px;
 }
 
 /* Hangs from the top of the page container, or from the drawer when it is open */
@@ -82,6 +83,13 @@
 .coverflow-toggle-open {
     border-top-color: #15181c;
 }
+
+/* Covers the bottom border of the drawer */
+.coverflow-box-shadow .coverflow-toggle-open {
+    position: relative;
+    top: -1px;
+}
+
 .coverflow-toggle-open span {
     border-top-width: 0;
     border-bottom: 5px solid #8b949f;
