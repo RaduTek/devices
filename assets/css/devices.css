@@ -225,17 +225,22 @@ table li {
     box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.2);
 }
 
+/* Box with a fixed height. The image is only limited in size, never set to one,
+   so it keeps its aspect ratio. The line height centers it vertically. */
 .device-grid-image a {
     display: block;
+    height: 120px;
+    line-height: 120px;
     text-align: center;
+    overflow: hidden;
 }
 
 .device-grid-image img {
-    margin: 0 auto;
-    height: 120px;
     width: auto;
+    height: auto;
     max-width: 100%;
-    object-fit: contain;
+    max-height: 120px;
+    vertical-align: middle;
 }
 
 /* Device page: photo with a summary next to it */
@@ -465,8 +470,13 @@ table li {
     width: 24.9%; /* IE 7 rounds up, 25% could wrap */
 }
 
-.device-related .device-grid-image img {
+.device-related .device-grid-image a {
     height: 90px;
+    line-height: 90px;
+}
+
+.device-related .device-grid-image img {
+    max-height: 90px;
 }
 
 @media screen and (max-width: 600px) {
