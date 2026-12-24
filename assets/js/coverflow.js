@@ -7,6 +7,7 @@
     var SPACING = 0.27;       // between side covers, in cover sizes
     var FLAT_SPACING = 0.45;
     var DEPTH = 0.45;         // how far back the side covers are, in cover sizes
+    var FLIP_TIME = 500;      // in ms, to turn the center cover around
     var EASE_TIME = 110;      // in ms, higher is slower
     var DRAG_THRESHOLD = 5;   // in px, shorter movements are clicks
     var TOUCH_THRESHOLD = 12; // the same for fingers, which are less steady
@@ -187,6 +188,7 @@
         var $meta = $root.find(".coverflow-meta");
         var $track = $root.find(".coverflow-track");
         var $thumb = $root.find(".coverflow-thumb");
+        var $card = $("<div class='coverflow-card' role='group'></div>");
 
         var last = devices.length - 1;
         var items = [];           // created when they first come into view
@@ -201,7 +203,16 @@
         var captionTime = 0;      // when the caption became outdated, or 0
         var preloadTimer = null;
         var lastDraw = 0;
+        var flipped = -1;         // cover that is turned around, or on its way there or back
+        var flip = 0;             // from 0, the front, to 1, the card on its back
+        var flipTarget = 0;
+        var card = null;          // size and position of the card, set by layoutCard()
+        var itemTop, stageHeight;
         var size, stageWidth, thumbRange;
+
+        function imageUrl(device) {
+            return device.url + "../" + (device.thumbnail || device.image);
+        }
 
         function createItem(index) {
             var device = devices[index];
@@ -211,7 +222,8 @@
             var $shade = useCanvas ? $("<img class='coverflow-shade' alt='' draggable='false'>").attr("src", BLACK_PIXEL) :
                 $("<span class='coverflow-shade'></span>");
             var img = new Image();
-            var item = { $element: $item, element: $item[0], $shade: $shade, shade: 0, zIndex: null, visible: true, draw: null };
+            var item = { $element: $item, element: $item[0], $shade: $shade, shade: 0, zIndex: null, visible: true, draw: null,
+                width: 1, height: 1, transform: "" }; // width and height of the image, in cover sizes
 
             img.onload = function () {
                 // Fit in the square: centered horizontally, on the bottom edge
@@ -219,6 +231,8 @@
                 var width = img.width / longest * 100;
                 var box = { width: width + "%", height: img.height / longest * 100 + "%", left: (100 - width) / 2 + "%" };
 
+                item.width = img.width / longest;
+                item.height = img.height / longest;
                 if (useCanvas) {
                     item.draw = function () {
                         item.draw = null;
@@ -245,7 +259,7 @@
             };
             img.alt = device.title;
             img.draggable = false;
-            img.src = device.url + "../" + (device.thumbnail || device.image);
+            img.src = imageUrl(device);
 
             $item.data("index", index).appendTo($stage);
             if (useCanvas) {
@@ -320,12 +334,12 @@
         }
 
         // Styles that repaint the cover are only written when they change
-        function placeItem(item, offset, zIndex) {
+        function placeItem(item, offset, zIndex, isFlipped) {
             var side = clamp(offset, -1, 1);
             var distance = Math.abs(side);
             var style = item.element.style;
             var shade = Math.round(distance * SHADE_STEPS) / SHADE_STEPS * 0.4;
-            var x, scale;
+            var x, scale, transform;
 
             if (item.zIndex !== zIndex) {
                 item.zIndex = style.zIndex = zIndex;
@@ -337,8 +351,14 @@
 
             if (transformName) {
                 x = (side * SIDE_GAP + (offset - side) * SPACING) * size;
-                style[transformName] = "translateX(" + x.toFixed(2) + "px) perspective(" + size * 3 + "px) " +
+                transform = "translateX(" + x.toFixed(2) + "px) perspective(" + size * 3 + "px) " +
                     "translateZ(" + (-distance * DEPTH * size).toFixed(2) + "px) rotateY(" + (-side * ANGLE).toFixed(2) + "deg)";
+                if (isFlipped) {
+                    transform = placeCard(item, transform);
+                }
+                if (item.transform !== transform) {
+                    item.transform = style[transformName] = transform;
+                }
             } else {
                 x = (side * SIDE_GAP + (offset - side) * FLAT_SPACING) * size;
                 scale = 1 - distance * 0.35;
@@ -388,6 +408,104 @@
             }, 60);
         }
 
+        // Turns the cover and the card on its back around together, while they change from the size of the image
+        // to that of the card. Only the one facing the front is shown. Returns the transform of the cover.
+        function placeCard(item, transform) {
+            var ease = flip * flip * (3 - 2 * flip);
+            var angle = ease * 180;
+            var back = ease >= 0.5;
+            var imageWidth = item.width * size;
+            var imageHeight = item.height * size;
+            var imageY = (size - imageHeight) / 2; // of the centers, from the center of the cover
+            var cardY = card.top + card.height / 2 - itemTop - size / 2;
+            var width = imageWidth + (card.width - imageWidth) * ease;
+            var height = imageHeight + (card.height - imageHeight) * ease;
+            var y = imageY + (cardY - imageY) * ease;
+
+            function turn(degrees, ownWidth, ownHeight, ownY) {
+                return transform + " translateY(" + y.toFixed(2) + "px) rotateY(" + degrees.toFixed(2) + "deg) scale(" +
+                    (width / ownWidth).toFixed(4) + ", " + (height / ownHeight).toFixed(4) + ") translateY(" + (-ownY).toFixed(2) + "px)";
+            }
+
+            $card[0].style[transformName] = flip === 1 && position === flipped ? "none" : turn(angle - 180, card.width, card.height, cardY);
+            $card[0].style.opacity = back ? 1 : 0;
+            item.element.style.opacity = back ? 0 : 1;
+            return turn(angle, imageWidth, imageHeight, imageY);
+        }
+
+        function layoutCard() {
+            var side = Math.round(Math.min(stageWidth - 24, stageHeight - 24, size * 1.35));
+            card = { width: side, height: side, top: Math.round((stageHeight - side) / 2) };
+            // The sizes inside of the card are relative to its font
+            $card.css({ width: side, height: side, top: card.top, marginLeft: -side / 2,
+                fontSize: Math.min(side / 20, 14 * Math.max(1, size / 240)).toFixed(1) + "px" });
+            if (transformName) {
+                // The same point as the center of the cover, so that both have the same perspective
+                $card[0].style[transformName + "Origin"] = "50% " + (itemTop + size / 2 - card.top) + "px";
+            }
+        }
+
+        function fillCard(device) {
+            var highlights = device.highlights || [];
+            var $specs = $("<ul></ul>");
+            var $image = $("<img alt='' draggable='false'>").on("error", function () { $image.remove(); }).attr("src", imageUrl(device));
+
+            // Something to show for devices without specs
+            if (highlights.length < 3) {
+                highlights = $.grep([
+                    { label: "Made by", value: device.manufacturer },
+                    { label: "Type", value: device.type },
+                    { label: "Released", value: device["release-date-pretty"] || device["release-date"] }
+                ], function (row) { return !!row.value; }).concat(highlights);
+            }
+            $.each(highlights, function (i, row) {
+                $("<li></li>").append(
+                    $("<span></span>").text(row.label),
+                    $("<strong></strong>").text(row.value),
+                    $("<small></small>").text(row.detail || "")
+                ).attr("title", $.trim(row.value + " " + (row.detail || ""))).appendTo($specs);
+            });
+            $card.attr("aria-label", device.title).empty().append(
+                $("<div class='coverflow-card-bar'></div>").append($image, $("<div class='coverflow-card-title'></div>").text(device.title)),
+                $specs,
+                $("<a class='coverflow-card-link' draggable='false'>Open device page</a>").attr("href", device.url)
+            );
+        }
+
+        function openCard(index) {
+            if (flipped !== index) {
+                removeCard(); // of another cover, still on its way back
+                flipped = index;
+                fillCard(devices[index]);
+                layoutCard();
+                $card.css("display", "block");
+            }
+            flipTarget = 1;
+            animate();
+        }
+
+        function closeCard() {
+            if (flipped !== -1) {
+                flipTarget = 0;
+                animate();
+            }
+        }
+
+        function removeCard() {
+            if (flipped !== -1) {
+                if (items[flipped]) {
+                    items[flipped].element.style.opacity = "";
+                }
+                $card.css("display", "none");
+                flipped = -1;
+                flip = flipTarget = 0;
+            }
+        }
+
+        function isOpen() {
+            return flipped !== -1 && flipTarget === 1;
+        }
+
         function render() {
             var reach = getReach();
             var index = clamp(Math.round(position), 0, last);
@@ -407,7 +525,7 @@
                     if (visible) {
                         // The left side rises towards the center one, which is the top of it, and is all above
                         // the right side. This way, only one cover changes when another becomes the center.
-                        placeItem(items[i], i - position, i <= index ? last + 2 + i : last - i + 1);
+                        placeItem(items[i], i - position, i <= index ? last + 2 + i : last - i + 1, i === flipped);
                     }
                 }
             }
@@ -464,12 +582,19 @@
             if (reducedMotion || Math.abs(target - position) < 0.002) {
                 position = target;
             }
+            if (flip !== flipTarget) {
+                flip = reducedMotion || !transformName ? flipTarget :
+                    clamp(flip + (flipTarget ? 1 : -1) * elapsed / FLIP_TIME, 0, 1);
+            }
+            if (flipped !== -1 && (flip === 0 && flipTarget === 0 || Math.abs(flipped - position) > getReach())) {
+                removeCard();
+            }
             render();
             if (useCanvas && time - lastDraw >= DRAW_INTERVAL && drawNext(true)) {
                 lastDraw = time;
             }
 
-            if (position !== target) {
+            if (position !== target || flip !== flipTarget) {
                 requestFrame(frame);
             } else {
                 animating = false;
@@ -477,12 +602,21 @@
             }
         }
 
-        function scrollTo(value) {
-            target = clamp(value, 0, last);
-            if (!animating && target !== position) {
+        function animate() {
+            if (!animating) {
                 animating = true;
                 lastFrame = now() - 16;
                 requestFrame(frame);
+            }
+        }
+
+        function scrollTo(value) {
+            target = clamp(value, 0, last);
+            if (Math.round(target) !== flipped) {
+                closeCard();
+            }
+            if (target !== position) {
+                animate();
             }
         }
 
@@ -498,8 +632,13 @@
             // Clear the size set by the flat layout to get the one from the stylesheet
             var $probe = $("<span class='coverflow-item'></span>").appendTo($stage);
             size = $probe.width();
+            itemTop = $probe[0].offsetTop;
             $probe.remove();
             stageWidth = $stage.width();
+            stageHeight = $stage.height();
+            if (flipped !== -1) {
+                layoutCard();
+            }
             // With a fixed size and hidden overflow, new text only needs a layout of the caption, not of the page
             $caption.width(stageWidth - 30);
 
@@ -579,15 +718,17 @@
             });
         });
 
-        // The center cover opens the device, the others move to the center.
-        // Returns false if the cover is the center one.
-        function moveToCenter(item) {
-            var index = $(item).data("index");
-            if (index === Math.round(target)) {
-                return false;
+        // A click or tap in the stage: the center cover turns around, the others move to the center.
+        // With the card open, anything but the link on it and the other covers closes it.
+        function press(item) {
+            var index = item ? $(item).data("index") : -1;
+            if (item && index !== Math.round(target)) {
+                scrollTo(index);
+            } else if (isOpen()) {
+                closeCard();
+            } else if (item) {
+                openCard(index);
             }
-            scrollTo(index);
-            return true;
         }
 
         // Covers: drag or swipe to scroll
@@ -602,6 +743,7 @@
             var startTarget = target;
             var moves = [];       // of the last 100 ms, for the speed of a flick
             var item = $(event.target).closest(".coverflow-item")[0];
+            var onLink = $(event.target).closest(".coverflow-card-link").length > 0;
             suppressClick = false;
 
             trackPointer(event, function (point, moveEvent) {
@@ -643,23 +785,23 @@
                         target = clamp(target - clamp(velocity * FLICK_TIME / (size * 0.4), -FLICK_LIMIT, FLICK_LIMIT), 0, last);
                     }
                     step(0);
-                } else if (endEvent.type === "touchend" && item && now() - startTime < LONG_PRESS) {
+                } else if (endEvent.type === "touchend" && !onLink && now() - startTime < LONG_PRESS) {
                     // A tap, without waiting for the click
                     endEvent.preventDefault();
                     lastTap = now();
-                    if (!moveToCenter(item)) {
-                        window.location.href = item.href;
-                    }
+                    press(item);
                 }
             });
         });
 
-        $stage.on("click", ".coverflow-item", function (event) {
+        $stage.on("click", function (event) {
+            var item = $(event.target).closest(".coverflow-item")[0];
             if (suppressClick || now() - lastTap < GHOST_CLICK) {
                 suppressClick = false;
                 event.preventDefault();
-            } else if (!(event.ctrlKey || event.metaKey || event.shiftKey) && moveToCenter(this)) {
+            } else if (!(event.ctrlKey || event.metaKey || event.shiftKey) && !$(event.target).closest(".coverflow-card-link").length) {
                 event.preventDefault();
+                press(item);
             }
         });
 
@@ -695,7 +837,19 @@
                     if (event.target !== $thumb[0]) {
                         return; // a button or the title link
                     }
-                    window.location.href = devices[Math.round(target)].url;
+                    // Turns the cover around first, then opens the device
+                    if (isOpen()) {
+                        window.location.href = devices[flipped].url;
+                    } else {
+                        openCard(Math.round(target));
+                    }
+                    break;
+                case 27:
+                    if (!isOpen()) {
+                        return; // may leave the full screen
+                    }
+                    closeCard();
+                    event.stopPropagation();
                     break;
                 default: return;
             }
@@ -703,6 +857,7 @@
         });
 
         $root.toggleClass("coverflow-flat", !transformName);
+        $card.appendTo($stage);
         $root.toggleClass("coverflow-touch", "ontouchstart" in window);
         $thumb.attr("aria-valuemax", devices.length);
         $(window).on("resize", measure);

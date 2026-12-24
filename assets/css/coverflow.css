@@ -216,6 +216,116 @@
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0, #000 64px);
 }
 
+/* Back of the center cover, with the highlights of the device. The script sets its size,
+   position and font size, the sizes inside are relative to the font. */
+.coverflow-card {
+    display: none;
+    position: absolute;
+    z-index: 5000; /* above all covers */
+    left: 50%;
+    overflow: hidden;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+    border: 1px solid #5c5c5c;
+    color: #fff;
+    background-color: #1c1c1c;
+    background: -webkit-radial-gradient(top, circle, #4a4a4a, #050505);
+    background: radial-gradient(circle at top, #4a4a4a, #050505);
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* Title bar, with the image of the device on the right, as high as the bar */
+.coverflow-card-bar {
+    height: 3em;
+    overflow: hidden;
+    border-bottom: 1px solid #1f2a3d;
+    background-color: #7289ad;
+    background: -webkit-linear-gradient(top, #90a2bf 0%, #7289ad 48%, #667ea7 52%, #667ea7 100%);
+    background: linear-gradient(to bottom, #90a2bf 0%, #7289ad 48%, #667ea7 52%, #667ea7 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.coverflow-card-bar img {
+    display: block;
+    float: right;
+    width: auto;
+    height: 100%;
+    border-left: 1px solid #1f2a3d;
+}
+
+.coverflow-card-title {
+    overflow: hidden;
+    padding: 0 0.7em;
+    font-size: 1.2em;
+    font-weight: bold;
+    line-height: 2.5; /* the height of the bar */
+    text-shadow: 0 -1px 0 rgba(20, 32, 56, 0.7);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.coverflow .coverflow-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coverflow .coverflow-card li {
+    height: 2.1em;
+    margin: 0;
+    padding: 0.1em 0.8em;
+    overflow: hidden;
+    line-height: 2.1em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.coverflow-card li span {
+    display: inline-block;
+    width: 4.9em;
+    color: #9fb3d3;
+    font-size: 0.85em;
+}
+
+.coverflow-card li strong {
+    font-size: 0.95em;
+}
+
+.coverflow-card li small {
+    margin-left: 0.4em;
+    color: #aaa;
+    font-size: 0.85em;
+}
+
+.coverflow .coverflow-card .coverflow-card-link {
+    position: absolute;
+    right: 0.9em;
+    bottom: 0.8em;
+    padding: 0.3em 0.9em;
+    border: 1px solid #1f2a3d;
+    border-radius: 6px;
+    color: #fff;
+    background-color: #5a739e;
+    background: -webkit-linear-gradient(top, #8297b8 0%, #627aa3 48%, #536c97 52%, #536c97 100%);
+    background: linear-gradient(to bottom, #8297b8 0%, #627aa3 48%, #536c97 52%, #536c97 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 rgba(255, 255, 255, 0.12);
+    text-shadow: 0 -1px 0 rgba(20, 32, 56, 0.7);
+    font-size: 0.9em;
+    text-decoration: none;
+}
+
+.coverflow .coverflow-card .coverflow-card-link:hover,
+.coverflow .coverflow-card .coverflow-card-link:focus {
+    background-color: #7289ad;
+    background: -webkit-linear-gradient(top, #9fb1cd 0%, #7f96ba 48%, #7089b2 52%, #7089b2 100%);
+    background: linear-gradient(to bottom, #9fb1cd 0%, #7f96ba 48%, #7089b2 52%, #7089b2 100%);
+}
+
 /* Shown in place of an image that could not be loaded */
 .coverflow-missing {
     background-color: #23272d;
