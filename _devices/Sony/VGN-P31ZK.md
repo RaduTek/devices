@@ -2,7 +2,10 @@
 layout: device
 permalink: /Sony/VGN-P31ZK/
 title: VAIO VGN-P31ZK
-image: images/VGN-P31ZK.jpg
+image: images/Vaio-P-Red-Front.jpg
+gallery: 
+    - images/Vaio-P-Red-Front.jpg
+    - images/Vaio-P-Red-Closed.jpg
 manufacturer: Sony
 type: Laptop
 tags: computer laptop umpc
