@@ -461,11 +461,118 @@ table li {
     left: 0;
     overflow: hidden;
     background-color: #000;
-    background-color: rgba(0, 0, 0, 0.92);
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
     color: #fff;
     font-family: Arial, Helvetica, sans-serif;
     -ms-touch-action: pinch-zoom;
     touch-action: pinch-zoom;
+    -webkit-animation: gallery-fade-in 0.2s ease-out;
+    animation: gallery-fade-in 0.2s ease-out;
+}
+
+/* Removed by gallery.js after the animation, or immediately in browsers without animations */
+.gallery-closing {
+    -webkit-animation: gallery-fade-out 0.2s ease-in forwards;
+    animation: gallery-fade-out 0.2s ease-in forwards;
+}
+
+@-webkit-keyframes gallery-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes gallery-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@-webkit-keyframes gallery-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes gallery-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Covers the screen and has the image, the old and the new one move together */
+.gallery-slide {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.gallery-from-right {
+    -webkit-animation: gallery-from-right 0.2s ease-in-out;
+    animation: gallery-from-right 0.2s ease-in-out;
+}
+
+.gallery-from-left {
+    -webkit-animation: gallery-from-left 0.2s ease-in-out;
+    animation: gallery-from-left 0.2s ease-in-out;
+}
+
+.gallery-to-left {
+    -webkit-animation: gallery-to-left 0.2s ease-in-out forwards;
+    animation: gallery-to-left 0.2s ease-in-out forwards;
+}
+
+.gallery-to-right {
+    -webkit-animation: gallery-to-right 0.2s ease-in-out forwards;
+    animation: gallery-to-right 0.2s ease-in-out forwards;
+}
+
+@-webkit-keyframes gallery-from-right {
+    from { -webkit-transform: translateX(100%); }
+    to { -webkit-transform: translateX(0); }
+}
+
+@keyframes gallery-from-right {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+@-webkit-keyframes gallery-from-left {
+    from { -webkit-transform: translateX(-100%); }
+    to { -webkit-transform: translateX(0); }
+}
+
+@keyframes gallery-from-left {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
+@-webkit-keyframes gallery-to-left {
+    from { -webkit-transform: translateX(0); }
+    to { -webkit-transform: translateX(-100%); }
+}
+
+@keyframes gallery-to-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+}
+
+@-webkit-keyframes gallery-to-right {
+    from { -webkit-transform: translateX(0); }
+    to { -webkit-transform: translateX(100%); }
+}
+
+@keyframes gallery-to-right {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery,
+    .gallery-closing,
+    .gallery-slide {
+        -webkit-animation: none;
+        animation: none;
+    }
 }
 
 .gallery-open {
@@ -474,7 +581,22 @@ table li {
 
 .gallery-image {
     position: absolute;
-    cursor: default;
+    max-width: none;
+    cursor: pointer;
+    cursor: -webkit-zoom-in;
+    cursor: zoom-in;
+}
+
+.gallery-zoomed .gallery-image {
+    cursor: move;
+    cursor: -webkit-grab;
+    cursor: grab;
+}
+
+.gallery-zoomed .gallery-image:active {
+    cursor: move;
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
 }
 
 .gallery-message,
@@ -494,6 +616,7 @@ table li {
     bottom: 14px;
     font-size: 14px;
     line-height: 20px;
+    text-shadow: 0 0 3px #000, 0 0 6px #000; /* visible over zoomed images */
 }
 
 .gallery-button {
@@ -519,6 +642,11 @@ table li {
 .gallery-close {
     top: 4px;
     right: 4px;
+}
+
+.gallery-zoom {
+    top: 4px;
+    right: 56px;
 }
 
 .gallery-prev,
